@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Updates & Due Dates | DHANANI & JAIN, Chartered Accountants</title>
+    <meta name="description" content="Latest GST, Income Tax, TDS and ROC updates and compliance due dates from DHANANI & JAIN, Chartered Accountants, Surat & Mumbai.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="assets/site.css" rel="stylesheet">
+</head>
+<body data-page="updates">
+    <div id="site-header"></div>
+
+    <section class="page-banner">
+        <div class="container">
+            <h1>Updates &amp; Due Dates</h1>
+            <p>Latest changes in GST, Income Tax, TDS and Corporate Laws, and upcoming compliance dates.</p>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <h2 class="h4 mb-4">Latest Updates</h2>
+                <div class="filter-bar justify-content-start" id="filters"></div>
+                <div id="update-list"></div>
+            </div>
+            <div class="col-lg-5">
+                <h2 class="h4 mb-4">Upcoming Due Dates</h2>
+                <div class="table-responsive">
+                    <table class="table due-table mb-2">
+                        <thead><tr><th>Date</th><th>Compliance</th><th>Period</th></tr></thead>
+                        <tbody id="due-body"></tbody>
+                    </table>
+                </div>
+                <p class="small text-muted">Due dates are as per the law currently in force and may change if the Government extends them.</p>
+            </div>
+        </div>
+        <p class="disclaimer">The information on this page is for general awareness only and should not be treated as professional advice. Please consult us before acting on it.</p>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="assets/layout.js"></script>
+    <script src="data/updates.js"></script>
+    <script>
+        (function () {
+            var items = UPDATES.slice().sort(DJ.byDateDesc);
+            var list = document.getElementById('update-list');
+
+            function render(cat) {
+                var shown = items.filter(function (u) { return cat === 'All' || u.category === cat; });
+                if (!shown.length) { list.innerHTML = '<p class="empty-note">No updates in this category yet.</p>'; return; }
+                list.innerHTML = shown.map(function (u) {
+                    var d = DJ.parse(u.date);
+                    var title = u.link ? '<a href="' + DJ.esc(u.link) + '" class="text-decoration-none">' + DJ.esc(u.title) + '</a>' : DJ.esc(u.title);
+                    return '<div class="update-item">' +
+                        '<div class="update-date"><span class="d">' + d.getDate() + '</span><span class="m">' + DJ.months[d.getMonth()] + ' ' + d.getFullYear() + '</span></div>' +
+                        '<div><div class="mb-1"><span class="tag">' + DJ.esc(u.category) + '</span> ' + (DJ.isNew(u.date) ? '<span class="tag tag-new">New</span>' : '') + '</div>' +
+                        '<h5 class="mb-1" style="font-size:1.05rem;">' + title + '</h5>' +
+                        '<p class="small mb-0">' + DJ.esc(u.text) + '</p></div></div>';
+                }).join('');
+            }
+            DJ.filters(document.getElementById('filters'), items, render);
+            render('All');
+
+            var today = DJ.today();
+            var dues = DUE_DATES.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+            document.getElementById('due-body').innerHTML = dues.map(function (r) {
+                var past = DJ.parse(r.date) < today;
+                return '<tr class="' + (past ? 'due-past' : '') + '"><td class="text-nowrap fw-bold">' + DJ.fmt(r.date) + '</td>' +
+                    '<td><span class="tag">' + DJ.esc(r.law) + '</span><br>' + DJ.esc(r.item) + '</td><td>' + DJ.esc(r.period) + '</td></tr>';
+            }).join('');
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
