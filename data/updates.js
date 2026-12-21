@@ -34,15 +34,13 @@ var UPDATES = [
 
 /*
  * ============ DUE DATE CALENDAR ============
- * Ye table Updates page par dikhta hai. Purani tareekh wale rows apne aap grey ho jaate hain.
- * Har mahine naye due dates jod dijiye. Govt. extension aaye to date badal dijiye.
+ * Regular due dates (GST, TDS, Income Tax, ROC, FEMA, PF/ESIC) ab apne aap bante hain (assets/duedates.js).
+ * Yahan sirf tab likhiye jab:
+ *   - Government koi date EXTEND kare: wahi law, item aur period likhiye jo website par dikhta hai,
+ *     aur nayi date. Aapki entry automatic wali ko replace kar degi.
+ *     Example: { date: "2027-01-31", law: "GST", item: "GSTR-9 / GSTR-9C (Annual Return)", period: "FY 2025-26" },
+ *   - Koi naya / one-time due date jodna ho.
+ * Official news (GST, Income Tax, TDS, RBI, FEMA, SEBI, ROC) bhi apne aap aati hai: data/news.js
  */
 var DUE_DATES = [
-    { date: "2026-12-31", law: "GST", item: "GSTR-9 / GSTR-9C (Annual Return)", period: "FY 2025-26" },
-    { date: "2027-01-07", law: "TDS / TCS", item: "Deposit of TDS / TCS", period: "December 2026" },
-    { date: "2027-01-11", law: "GST", item: "GSTR-1 (Monthly)", period: "December 2026" },
-    { date: "2027-01-13", law: "GST", item: "GSTR-1 (Quarterly - QRMP)", period: "Oct - Dec 2026" },
-    { date: "2027-01-20", law: "GST", item: "GSTR-3B (Monthly)", period: "December 2026" },
-    { date: "2027-01-31", law: "TDS / TCS", item: "TDS Return (24Q / 26Q / 27Q)", period: "Q3: Oct - Dec 2026" },
-    { date: "2027-03-15", law: "Income Tax", item: "Advance Tax - 4th Instalment (100%)", period: "FY 2026-27" }
 ];

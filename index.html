@@ -9,482 +9,297 @@
     <meta name="author" content="DHANANI & JAIN">
     <meta name="geo.region" content="IN-GJ" />
     <meta name="geo.placename" content="Surat" />
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/a/a0/ICAI_Logo.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-navy: #002366;
-            --accent-gold: #C5B358;
-            --text-dark: #333333;
-            --light-bg: #F8F9FA;
-        }
-
-        body {
-            font-family: 'Open Sans', sans-serif;
-            color: var(--text-dark);
-            line-height: 1.6;
-            padding-top: 85px;
-            scroll-behavior: smooth;
-        }
-
-        h1, h2, h3, h4, h5, .navbar-brand {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            color: var(--primary-navy);
-        }
-
-        /* Fixed Header */
-        .header-section {
-            background-color: #fff;
-            border-bottom: 3px solid var(--accent-gold);
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .navbar-brand {
-            font-size: 1.5rem;
-            line-height: 1.2;
-            text-decoration: none;
-        }
-
-        .icai-reg-tag {
-            font-size: 0.75rem;
-            color: #666;
-            font-weight: 400;
-            display: block;
-            margin-top: 2px;
-        }
-
-        .nav-link {
-            color: var(--primary-navy) !important;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            margin: 0 4px;
-            white-space: nowrap;
-        }
-
-        /* Scrolling updates bar */
-        .ticker {
-            background: var(--accent-gold);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            font-size: 0.9rem;
-        }
-        .ticker-label {
-            background: var(--primary-navy);
-            color: #fff;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            text-transform: uppercase;
-            padding: 9px 18px;
-            white-space: nowrap;
-            flex-shrink: 0;
-            text-decoration: none;
-        }
-        .ticker-track { overflow: hidden; flex: 1; }
-        .ticker-move {
-            display: inline-flex;
-            white-space: nowrap;
-            padding-left: 100%;
-            animation: ticker-scroll 40s linear infinite;
-        }
-        .ticker:hover .ticker-move { animation-play-state: paused; }
-        .ticker-move a { color: #fff; text-decoration: none; font-weight: 600; margin-right: 60px; }
-        .ticker-move a:hover { text-decoration: underline; }
-        @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-
-        /* Latest updates / blog / downloads */
-        .latest-box {
-            background: #fff;
-            border: 1px solid #eee;
-            border-top: 4px solid var(--primary-navy);
-            border-radius: 6px;
-            padding: 24px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-        .latest-box ul { list-style: none; padding: 0; margin: 0 0 15px 0; flex: 1; }
-        .latest-box li { border-bottom: 1px dashed #ddd; padding: 10px 0; font-size: 0.9rem; }
-        .latest-box li:last-child { border-bottom: none; }
-        .latest-box li a { color: var(--primary-navy); text-decoration: none; font-weight: 600; }
-        .latest-box li a:hover { color: var(--accent-gold); }
-        .latest-box .when { display: block; font-size: 0.75rem; color: #888; }
-        .view-all { color: var(--accent-gold); font-weight: 700; font-size: 0.85rem; text-decoration: none; }
-
-        .nav-link:hover {
-            color: var(--accent-gold) !important;
-        }
-
-        /* Hero Section */
-        .hero-section {
-            background: linear-gradient(rgba(0,35,102,0.85), rgba(0,35,102,0.85)), 
-                        url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1500');
-            background-size: cover;
-            background-position: center;
-            color: #fff;
-            padding: 120px 0;
-            text-align: center;
-        }
-
-        .hero-section h1 {
-            color: #fff;
-            font-size: 2.8rem;
-            margin-bottom: 20px;
-        }
-
-        .hero-section p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto 30px auto;
-            opacity: 0.9;
-        }
-
-        .btn-gold {
-            background-color: var(--accent-gold);
-            color: #fff;
-            padding: 12px 35px;
-            font-weight: 700;
-            border-radius: 4px;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: 0.3s;
-            display: inline-block;
-        }
-
-        .btn-gold:hover {
-            background-color: #b3a04a;
-            color: #fff;
-        }
-
-        /* Titles */
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-            position: relative;
-            padding-bottom: 15px;
-        }
-
-        .section-title::after {
-            content: '';
-            width: 60px;
-            height: 3px;
-            background: var(--accent-gold);
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        /* Services Grid */
-        .service-card {
-            background: #fff;
-            padding: 30px;
-            border-radius: 5px;
-            border: 1px solid #eee;
-            height: 100%;
-            transition: 0.3s;
-        }
-
-        .service-card:hover {
-            border-color: var(--accent-gold);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            transform: translateY(-5px);
-        }
-
-        /* Team Section */
-        .team-box {
-            background: #fff;
-            padding: 40px;
-            border-radius: 8px;
-            border-left: 5px solid var(--primary-navy);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 30px;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--primary-navy);
-            color: rgba(255,255,255,0.8);
-            padding: 40px 0 20px 0;
-        }
-
-        @media (max-width: 768px) {
-            .hero-section h1 { font-size: 2.2rem; }
-        }
-        /* Mobile / tablet header */
-        @media (max-width: 1199px) {
-            .header-section .navbar { position: static; }
-            .header-section .navbar-collapse {
-                position: absolute; top: 100%; left: 0; right: 0;
-                background: #fff; padding: 6px 20px 12px;
-                border-bottom: 3px solid var(--accent-gold);
-                box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-            }
-            .header-section .nav-link { padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
-        }
-        @media (max-width: 767px) {
-            .header-section .navbar-brand img { height: 44px !important; margin-right: 8px !important; }
-            .header-section .navbar-brand span:first-child { font-size: 1.15rem !important; }
-            .header-section .icai-reg-tag { font-size: 0.6rem !important; white-space: normal !important; line-height: 1.3; }
-            body { padding-top: 70px; }
-            .ticker { font-size: 0.8rem; }
-            .ticker-label { padding: 8px 10px; }
-        }
-    </style>
+    <link href="assets/site.css" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AccountingService",
+        "name": "DHANANI & JAIN, Chartered Accountants",
+        "url": "https://www.djca.in/",
+        "logo": "https://www.djca.in/logo.png",
+        "email": "info@djca.in",
+        "telephone": ["+91-9687167883", "+91-9712744487"],
+        "address": [
+            { "@type": "PostalAddress", "streetAddress": "4054, Trade House, Opp. Man Darwaja, Ring Road", "addressLocality": "Surat", "postalCode": "395002", "addressRegion": "Gujarat", "addressCountry": "IN" },
+            { "@type": "PostalAddress", "streetAddress": "901 A Wing, Minerva Heights, Nahur Gaon, Mulund West", "addressLocality": "Mumbai", "postalCode": "400080", "addressRegion": "Maharashtra", "addressCountry": "IN" }
+        ],
+        "areaServed": "IN"
+    }
+    </script>
 </head>
-<body>
+<body data-page="home">
 
-   <header class="header-section">
-    <div class="container d-flex justify-content-between align-items-center">
-        <a class="navbar-brand d-flex align-items-center" href="#home" style="text-decoration: none;">
-            
-            <img src="logo.png" alt="CA India Logo" style="height: 65px; width: auto; margin-right: 15px;">
-                        <div class="d-flex flex-column justify-content-center">
-                <span style="display: block; line-height: 1; font-weight: 800; font-size: 1.8rem; color: var(--primary-navy); letter-spacing: 0.5px;">
-                    DHANANI & JAIN
-                </span>
-                <span class="icai-reg-tag" style="font-size: 0.85rem; color: #666; font-weight: 400; margin-top: 5px; white-space: nowrap;">
-                    Chartered Accountants | ICAI REG NO: 0152658W, RBI UCN REG NO: 1021281
-                </span>
-            </div>
-        </a>
-            <nav class="navbar navbar-expand-xl">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#industries">Industries</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#team">Our Team</a></li>
-                        <li class="nav-item"><a class="nav-link" href="updates.html">Updates</a></li>
-                        <li class="nav-item"><a class="nav-link" href="downloads.html">Downloads</a></li>
-                        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-            </nav>
-        </div>
-    </header>
+    <div id="site-header"></div>
 
     <div class="ticker" id="ticker" style="display:none;">
         <a class="ticker-label" href="updates.html">Latest Updates</a>
         <div class="ticker-track"><div class="ticker-move" id="ticker-items"></div></div>
     </div>
 
-    <section id="home" class="hero-section">
+    <!-- HERO -->
+    <section id="home" class="hero on-dark">
+        <div class="hero-mark" aria-hidden="true">D&amp;J</div>
         <div class="container">
-            <h1>Standardizing Excellence, Powering Global Growth.</h1>
-            <p>A multidisciplinary firm committed to financial integrity, strategic auditing, and international compliance across <strong>India as well as Globally.</strong></p>
-            <a href="#contact" class="btn-gold">Get in Touch!</a>
+            <div class="eyebrow center">ICAI Reg. No. 0152658W &middot; Surat &amp; Mumbai</div>
+            <h1>Standardizing Excellence, <em>Powering Global Growth.</em></h1>
+            <p class="lead-text">A multidisciplinary firm committed to financial integrity, strategic auditing, and international compliance across <strong>India as well as Globally.</strong></p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn-gold">Get in Touch! <span class="arrow">&rarr;</span></a>
+                <a href="appointment.html" class="btn-outline-light-pill">Book an Appointment</a>
+            </div>
+        </div>
+        <svg class="hero-curve" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 L0,30 Q720,-20 1440,30 L1440,60 Z"/></svg>
+    </section>
+
+    <div class="container stats-strip">
+        <div class="stats-card">
+            <div class="stat"><div class="num">0152658W</div><div class="lbl">ICAI Firm Reg. No.</div></div>
+            <div class="stat"><div class="num">Surat &amp; Mumbai</div><div class="lbl">Head &amp; Branch Office</div></div>
+            <div class="stat"><div class="num">7</div><div class="lbl">Service Lines</div></div>
+            <div class="stat"><div class="num">11</div><div class="lbl">Industries We Serve</div></div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-section">
+        <div class="container">
+            <div class="row g-5 align-items-stretch">
+                <div class="col-lg-5 reveal">
+                    <div class="about-panel">
+                        <div class="logo-wrap"><img src="logo.png" alt="CA India Logo"></div>
+                        <h3>DHANANI &amp; JAIN</h3>
+                        <div class="sub">Chartered Accountants | ICAI REG NO: 0152658W, RBI UCN REG NO: 1021281</div>
+                        <ul>
+                            <li><b>Our Mission</b><span>To retain clients with our service, depth of knowledge, and deep understanding of their business, personal, and financial goals.</span></li>
+                            <li><b>Our Vision</b><span>To be an innovative, nationally and globally recognized firm, connecting clients to knowledge and resources.</span></li>
+                            <li><b>Our Values</b><span>Integrity, Excellence, and Teamwork drive every engagement, viewing each as uniquely important.</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-7 reveal">
+                    <div class="eyebrow">About Our Firm</div>
+                    <h2 class="section-head-h2" style="font-size:clamp(24px,3vw,30px);line-height:1.2;margin-bottom:20px;">Approved by The Institute of Chartered Accountants of India</h2>
+                    <div class="lead-copy">
+                        <p>DHANANI & JAIN, approved by The Institute of Chartered Accountants of India, is founded on the principle of standardizing professional work and expanding services to international boundaries. We view each engagement as uniquely important.</p>
+                        <p>Our multidisciplinary team comprises Chartered Accountants, Company Secretaries, Advocates, and Cost & Work Management Accountants, ensuring comprehensive financial and legal support for our clients.</p>
+                    </div>
+                    <blockquote class="pull-quote">&ldquo;With a commitment to quality, compliance, and strategic insight, we strive to be a trusted partner in our clients&rsquo; growth journey.&rdquo;</blockquote>
+                    <a href="#contact" class="view-all mt-4">Get in Touch! <span class="arrow">&rarr;</span></a>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="about" class="container py-5">
-        <h2 class="section-title">About Our Firm</h2>
-        <div class="row text-center mb-5">
-            <div class="col-lg-10 mx-auto">
-                <p>DHANANI & JAIN, approved by The Institute of Chartered Accountants of India, is founded on the principle of standardizing professional work and expanding services to international boundaries. We view each engagement as uniquely important.</p>
-                <p>Our multidisciplinary team comprises Chartered Accountants, Company Secretaries, Advocates, and Cost & Work Management Accountants, ensuring comprehensive financial and legal support for our clients.</p>
-            </div>
-        </div>
-        <div class="row g-4 text-center">
-            <div class="col-md-4">
-                <h5 class="text-uppercase mb-3">Our Mission</h5>
-                <p class="small">To retain clients with our service, depth of knowledge, and deep understanding of their business, personal, and financial goals.</p>
-            </div>
-            <div class="col-md-4">
-                <h5 class="text-uppercase mb-3">Our Vision</h5>
-                <p class="small">To be an innovative, nationally and globally recognized firm, connecting clients to knowledge and resources.</p>
-            </div>
-            <div class="col-md-4">
-                <h5 class="text-uppercase mb-3">Our Values</h5>
-                <p class="small">Integrity, Excellence, and Teamwork drive every engagement, viewing each as uniquely important.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="services" class="bg-light py-5">
+    <!-- SERVICES -->
+    <section id="services" class="py-section bg-ivory" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
         <div class="container">
-            <h2 class="section-title">Professional Services</h2>
+            <div class="section-head center reveal">
+                <div class="eyebrow center">What We Do</div>
+                <h2>Professional Services</h2>
+            </div>
             <div class="row g-4">
-                <div class="col-md-4"><div class="service-card"><h5>I. Audit & Assurance</h5><p class="small mb-0">Statutory Audit, Tax (u/s 44AB), Internal, Concurrent, Stock Audit, SEBI Compliance Audit, Management, and Revenue Audits.</p></div></div>
-                <div class="col-md-4"><div class="service-card"><h5>II. Tax Advisory & Compliance </h5><p class="small mb-0">Direct Tax, GST (implementation & monitoring), ROC Compliance, Transfer Pricing, and International Taxation, SEBI Compliance .</p></div></div>
-                <div class="col-md-4"><div class="service-card"><h5>III. Transaction Advisory</h5><p class="small mb-0">Due Diligence (Buy/Sell-side), Mergers & Acquisitions, and Business Valuation.</p></div></div>
-                <div class="col-md-4"><div class="service-card"><h5>IV. Other Advisory</h5><p class="small mb-0">CFO Services, Corporate Law regulatory support, Arbitration & Mediation, and DGFT Services.</p></div></div>
-                <div class="col-md-4"><div class="service-card"><h5>V. Intellectual Property Rights (IPR)</h5><p class="small mb-0">Professional assistance for Trademark, Copyright, and Patent registrations.</p></div></div>
-                <div class="col-md-4"><div class="service-card"><h5>VI. Accounting & Bookkeeping</h5><p class="small mb-0">Tailor-made record-keeping, payroll, and financial statement preparation for all business sizes, KPO Services.</p></div></div>
-                <div class="col-md-4 mx-auto"><div class="service-card"><h5>VII. Foreign Branch Office Registration</h5><p class="small mb-0">End-to-end setup solutions for foreign organizations in India, including RBI and ROC approvals.</p></div></div>
+                <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="num">I</div><h5>Audit &amp; Assurance</h5><p>Statutory Audit, Tax (u/s 44AB), Internal, Concurrent, Stock Audit, SEBI Compliance Audit, Management, and Revenue Audits.</p><a class="svc-more" href="services.html#audit">Know more &rarr;</a></div></div>
+                <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="num">II</div><h5>Tax Advisory &amp; Compliance</h5><p>Direct Tax, GST (implementation &amp; monitoring), ROC Compliance, Transfer Pricing, and International Taxation, SEBI Compliance.</p><a class="svc-more" href="services.html#tax">Know more &rarr;</a></div></div>
+                <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="num">III</div><h5>Transaction Advisory</h5><p>Due Diligence (Buy/Sell-side), Mergers &amp; Acquisitions, and Business Valuation.</p><a class="svc-more" href="services.html#transaction">Know more &rarr;</a></div></div>
+                <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="num">IV</div><h5>Other Advisory</h5><p>CFO Services, Corporate Law regulatory support, Arbitration &amp; Mediation, and DGFT Services.</p><a class="svc-more" href="services.html#advisory">Know more &rarr;</a></div></div>
+                <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="num">V</div><h5>Intellectual Property Rights (IPR)</h5><p>Professional assistance for Trademark, Copyright, and Patent registrations.</p><a class="svc-more" href="services.html#ipr">Know more &rarr;</a></div></div>
+                <div class="col-md-6 col-lg-4 reveal"><div class="service-card"><div class="num">VI</div><h5>Accounting &amp; Bookkeeping</h5><p>Tailor-made record-keeping, payroll, and financial statement preparation for all business sizes, KPO Services.</p><a class="svc-more" href="services.html#accounting">Know more &rarr;</a></div></div>
+                <div class="col-md-6 col-lg-4 mx-auto reveal"><div class="service-card"><div class="num">VII</div><h5>Foreign Branch Office Registration</h5><p>End-to-end setup solutions for foreign organizations in India, including RBI and ROC approvals.</p><a class="svc-more" href="services.html#fbo">Know more &rarr;</a></div></div>
             </div>
         </div>
     </section>
 
-    <section id="industries" class="container py-5 text-center">
-        <h2 class="section-title">Industries We Serve</h2>
-        <div class="row g-4 row-cols-2 row-cols-md-4 text-primary fw-bold text-uppercase">
-            <div class="col">💎 Diamond & Gems</div>
-            <div class="col">🏦 Banking & Finance</div>
-            <div class="col">🏗️ Real Estate</div>
-            <div class="col">💊 Pharmaceuticals</div>
-            <div class="col">💻 Software & IT</div>
-            <div class="col">⚙️ Manufacturing</div>
-            <div class="col">🌱 Start-ups & NGOs</div>
-            <div class="col">🎓 Education</div>
-	    <div class="col">🚚 Transport</div>	
-	    <div class="col">💼 Professional Services</div>
-	    <div class="col">🛍️ Retail Business</div>	
-        </div>
-    </section>
-
-    <section id="team" class="bg-light py-5">
+    <!-- INDUSTRIES -->
+    <section id="industries" class="py-section">
         <div class="container">
-            <h2 class="section-title">Our Leadership</h2>
+            <div class="section-head center reveal">
+                <div class="eyebrow center">Sectors</div>
+                <h2>Industries We Serve</h2>
+            </div>
+            <div class="industry-grid reveal">
+                <div class="industry"><span class="em">💎</span>Diamond &amp; Gems</div>
+                <div class="industry"><span class="em">🏦</span>Banking &amp; Finance</div>
+                <div class="industry"><span class="em">🏗️</span>Real Estate</div>
+                <div class="industry"><span class="em">💊</span>Pharmaceuticals</div>
+                <div class="industry"><span class="em">💻</span>Software &amp; IT</div>
+                <div class="industry"><span class="em">⚙️</span>Manufacturing</div>
+                <div class="industry"><span class="em">🌱</span>Start-ups &amp; NGOs</div>
+                <div class="industry"><span class="em">🎓</span>Education</div>
+                <div class="industry"><span class="em">🚚</span>Transport</div>
+                <div class="industry"><span class="em">💼</span>Professional Services</div>
+                <div class="industry"><span class="em">🛍️</span>Retail Business</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="py-section team-section on-dark">
+        <div class="container position-relative">
+            <div class="section-head center reveal">
+                <div class="eyebrow center">Partners</div>
+                <h2>Our Leadership</h2>
+            </div>
             <div class="row g-4">
-                <div class="col-lg-6">
-                    <div class="team-box h-100">
-                        <h4>CA. Karan Jain <span class="team-title">(FCA, B.com)</span></h4>
-                        <p class="mb-2 text-muted">Fellow Member of the ICAI</p>
-                        <p>CA Karan Jain is a Fellow Member of the Institute of Chartered Accountants of India (ICAI), recognized for his deep expertise in Direct Taxation, GST, Corporate Laws, and Audit & Assurance. He leads the firm’s Taxation and Corporate Compliance practice and heads the Mumbai Branch, driving strategic growth and operational excellence.</p>
-															<p>He brings extensive experience in handling complex ROC and regulatory compliances, statutory and internal audits, and end-to-end tax advisory. His expertise spans scrutiny assessments, appellate proceedings, and representation before statutory authorities, where he is known for delivering practical, defensible, and result-oriented solutions.</p>
-
-												<p> He has served a diverse client base across textiles, construction, manufacturing, and financial services sectors, consistently delivering high-quality, value-driven outcomes aligned with business objectives.</p>
+                <div class="col-lg-6 reveal">
+                    <div class="team-box">
+                        <div class="team-head">
+                            <div class="avatar">KJ</div>
+                            <div>
+                                <h4>CA. Karan Jain <span class="team-title">(FCA, B.com)</span></h4>
+                                <div class="team-role">Fellow Member of the ICAI</div>
+                            </div>
+                        </div>
+                        <p>CA Karan Jain is a Fellow Member of the Institute of Chartered Accountants of India (ICAI), recognized for his deep expertise in Direct Taxation, GST, Corporate Laws, and Audit &amp; Assurance. He leads the firm’s Taxation and Corporate Compliance practice and heads the Mumbai Branch, driving strategic growth and operational excellence.</p>
+                        <p>He brings extensive experience in handling complex ROC and regulatory compliances, statutory and internal audits, and end-to-end tax advisory. His expertise spans scrutiny assessments, appellate proceedings, and representation before statutory authorities, where he is known for delivering practical, defensible, and result-oriented solutions.</p>
+                        <p>He has served a diverse client base across textiles, construction, manufacturing, and financial services sectors, consistently delivering high-quality, value-driven outcomes aligned with business objectives.</p>
                     </div>
                 </div>
-                <div class="col-lg-6">
-                    <div class="team-box h-100">
-                        <h4>CA. Kaushal Dhanani <span class="team-title">(FCA, B.com)</span></h4>
-                        <p class="mb-2 text-muted">Fellow Member of the ICAI</p>
-                        <p>CA Kaushal Dhanani is a Fellow Member of the Institute of Chartered Accountants of India (ICAI), with core expertise in Audit & Assurance, Banking Audits, SME IPO Compliance, Securities Regulations, and Indirect Taxation. He is a NISM Certified Professional, a Xero Certified Professional (Level 2), and a qualified GST Practitioner.</p>
-															<p>He brings in-depth experience in SEBI regulatory compliances, internal control evaluation, financial and legal due diligence, and capital market assignments. His professional exposure includes handling statutory bank audits, stock audits, inspection audits, and SME IPO listing and concurrent audits, ensuring strong compliance and robust financial governance.</p>
-	<p>He also possesses significant expertise in GST, including compliance, advisory, assessments, and litigation support, delivering comprehensive and practical indirect tax solutions to clients.</p>
+                <div class="col-lg-6 reveal">
+                    <div class="team-box">
+                        <div class="team-head">
+                            <div class="avatar">KD</div>
+                            <div>
+                                <h4>CA. Kaushal Dhanani <span class="team-title">(FCA, B.com)</span></h4>
+                                <div class="team-role">Fellow Member of the ICAI</div>
+                            </div>
+                        </div>
+                        <p>CA Kaushal Dhanani is a Fellow Member of the Institute of Chartered Accountants of India (ICAI), with core expertise in Audit &amp; Assurance, Banking Audits, SME IPO Compliance, Securities Regulations, and Indirect Taxation. He is a NISM Certified Professional, a Xero Certified Professional (Level 2), and a qualified GST Practitioner.</p>
+                        <p>He brings in-depth experience in SEBI regulatory compliances, internal control evaluation, financial and legal due diligence, and capital market assignments. His professional exposure includes handling statutory bank audits, stock audits, inspection audits, and SME IPO listing and concurrent audits, ensuring strong compliance and robust financial governance.</p>
+                        <p>He also possesses significant expertise in GST, including compliance, advisory, assessments, and litigation support, delivering comprehensive and practical indirect tax solutions to clients.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="latest" class="container py-5">
-        <h2 class="section-title">Knowledge Centre</h2>
-        <div class="row g-4">
-            <div class="col-lg-4">
-                <div class="latest-box">
-                    <h5 class="text-uppercase mb-2">Latest Updates</h5>
-                    <ul id="home-updates"></ul>
-                    <a href="updates.html" class="view-all">VIEW ALL UPDATES &amp; DUE DATES &rarr;</a>
-                </div>
+    <!-- KNOWLEDGE CENTRE -->
+    <section id="latest" class="py-section bg-ivory" style="border-bottom:1px solid var(--line);">
+        <div class="container">
+            <div class="section-head center reveal">
+                <div class="eyebrow center">Resources</div>
+                <h2>Knowledge Centre</h2>
             </div>
-            <div class="col-lg-4">
-                <div class="latest-box">
-                    <h5 class="text-uppercase mb-2">From Our Blog</h5>
-                    <ul id="home-blog"></ul>
-                    <a href="blog.html" class="view-all">READ ALL ARTICLES &rarr;</a>
+            <div class="row g-4">
+                <div class="col-md-6 col-xl-3 reveal">
+                    <div class="latest-box">
+                        <div class="lb-head"><span class="lb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><h5>Latest Updates</h5></div>
+                        <ul id="home-updates"></ul>
+                        <a href="updates.html" class="view-all">View all updates <span class="arrow">&rarr;</span></a>
+                    </div>
                 </div>
-            </div>
-            <div class="col-lg-4">
-                <div class="latest-box">
-                    <h5 class="text-uppercase mb-2">Downloads</h5>
-                    <ul id="home-downloads"></ul>
-                    <a href="downloads.html" class="view-all">ALL FORMS &amp; CHECKLISTS &rarr;</a>
+                <div class="col-md-6 col-xl-3 reveal">
+                    <div class="latest-box">
+                        <div class="lb-head"><span class="lb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h5>Upcoming Due Dates</h5></div>
+                        <ul id="home-dues"></ul>
+                        <a href="updates.html" class="view-all">Full compliance calendar <span class="arrow">&rarr;</span></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3 reveal">
+                    <div class="latest-box">
+                        <div class="lb-head"><span class="lb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><h5>From Our Blog</h5></div>
+                        <ul id="home-blog"></ul>
+                        <a href="blog.html" class="view-all">Read all articles <span class="arrow">&rarr;</span></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3 reveal">
+                    <div class="latest-box">
+                        <div class="lb-head"><span class="lb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span><h5>Downloads</h5></div>
+                        <ul id="home-downloads"></ul>
+                        <a href="downloads.html" class="view-all">All forms &amp; checklists <span class="arrow">&rarr;</span></a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="container py-5">
-        <h2 class="section-title">Contact Us</h2>
-        <div class="row g-4">
-            <div class="col-lg-6">
-                <div class="p-4 border rounded h-100 bg-white shadow-sm">
-                    <h4>Our Offices</h4>
-                    <div class="contact-info mb-4">
-                        <p><strong>Head Office (Surat):</strong><br>
-                        4054, Trade House, Opp. Man Darwaja,<br>
-                        Ring Road, Surat- 395002, Gujarat, India.<br>
-                        <strong>Branch Office (Mumbai):</strong><br>
-                        901 A Wing, Minerva Heights, Nahur Gaon,<br>
-                        Mulund West, Mumbai – 400080, Maharashtra, India.</p>                      
-                        <p class="mb-1"><strong>Phone:</strong> <a href="tel:+919687167883" class="text-decoration-none">+91 9687167883</a> / <a href="tel:+919712744487" class="text-decoration-none">+91 9712744487</a> </p>
-                        <p class="mb-1"><strong>Email:</strong> <a href="mailto:info@djca.in" class="text-decoration-none">info@djca.in</a> </p>
-                    </div>
-                    
-                    <div class="ratio ratio-16x9 overflow-hidden rounded border">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.123456789!2d72.839!3d21.189!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04e38!2sTrade%20House%2C%20Surat!5e0!3m2!1sen!2sin!4v1712580000000" 
-                            style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+    <!-- CONTACT -->
+    <section id="contact" class="py-section">
+        <div class="container">
+            <div class="section-head center reveal">
+                <div class="eyebrow center">Get in Touch</div>
+                <h2>Contact Us</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6 reveal">
+                    <div class="contact-card">
+                        <h4 class="mb-2">Our Offices</h4>
+                        <div class="contact-line">
+                            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                            <div><div class="cl-label">Head Office (Surat)</div><div class="cl-val">4054, Trade House, Opp. Man Darwaja,<br>Ring Road, Surat- 395002, Gujarat, India.</div></div>
+                        </div>
+                        <div class="contact-line">
+                            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                            <div><div class="cl-label">Branch Office (Mumbai)</div><div class="cl-val">901 A Wing, Minerva Heights, Nahur Gaon,<br>Mulund West, Mumbai – 400080, Maharashtra, India.</div></div>
+                        </div>
+                        <div class="contact-line">
+                            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+                            <div><div class="cl-label">Phone</div><div class="cl-val"><a href="tel:+919687167883">+91 9687167883</a> / <a href="tel:+919712744487">+91 9712744487</a></div></div>
+                        </div>
+                        <div class="contact-line">
+                            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+                            <div><div class="cl-label">Email</div><div class="cl-val"><a href="mailto:info@djca.in">info@djca.in</a></div></div>
+                        </div>
+                        <div class="map-wrap ratio ratio-16x9">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.123456789!2d72.839!3d21.189!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04e38!2sTrade%20House%2C%20Surat!5e0!3m2!1sen!2sin!4v1712580000000"
+                                style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Office location map">
+                            </iframe>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-lg-6">
-                <div class="p-4 border rounded bg-light shadow-sm h-100">
-                    <h4 class="mb-3">Get in Touch!</h4>
-                    <p class="text-muted small mb-4">Note: In accordance with ICAI norms, this form is for information and query purposes only.</p>
-
-                    <form action="https://formspree.io/f/mdapjdno" method="POST">
-    <div class="mb-3">
-        <label class="small fw-bold">Name</label>
-        <input type="text" name="name" class="form-control" placeholder="Full Name" required>
-    </div>
-
-    <div class="mb-3">
-        <label class="small fw-bold">Email ID</label>
-        <input type="email" name="email" class="form-control" placeholder="E-Mail Id" required>
-    </div>
-
-    <div class="mb-3">
-        <label class="small fw-bold">Contact No</label>
-        <input type="tel" name="phone" class="form-control" placeholder="Phone Number" required>
-    </div>
-
-    <div class="mb-3">
-        <label class="small fw-bold">Street Address</label>
-        <input type="text" name="address" class="form-control" placeholder="Your Address">
-    </div>
-
-    <div class="mb-3">
-        <label class="small fw-bold">Remark</label>
-        <textarea name="message" class="form-control" rows="4" placeholder="Enter your query here." required></textarea>
-    </div>
-
-    <button type="submit" class="btn btn-gold w-100 fw-bold">Submit</button>
-</form>
+                <div class="col-lg-6 reveal">
+                    <div class="form-card">
+                        <h4 class="mb-2">Get in Touch!</h4>
+                        <p class="note mb-4">Note: In accordance with ICAI norms, this form is for information and query purposes only.</p>
+                        <form action="https://formspree.io/f/mdapjdno" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="f-name">Name</label>
+                                    <input id="f-name" type="text" name="name" class="form-control" placeholder="Full Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="f-email">Email ID</label>
+                                    <input id="f-email" type="email" name="email" class="form-control" placeholder="E-Mail Id" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="f-phone">Contact No</label>
+                                    <input id="f-phone" type="tel" name="phone" class="form-control" placeholder="Phone Number" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="f-addr">Street Address</label>
+                                    <input id="f-addr" type="text" name="address" class="form-control" placeholder="Your Address">
+                                </div>
+                                <div class="col-12">
+                                    <label for="f-msg">Remark</label>
+                                    <textarea id="f-msg" name="message" class="form-control" rows="5" placeholder="Enter your query here." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn-gold w-100">Submit <span class="arrow">&rarr;</span></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
-    <footer class="footer-section">
-        <div class="container text-center">
-            <p class="mb-2 fw-bold" style="letter-spacing: 0.5px; color: rgba(255,255,255,0.9);">
-            © 2026 DHANANI & JAIN. All Rights Reserved.</p>
-            <p class="mb-1 small">"With a commitment to quality, compliance, and strategic insight, we strive to be a trusted partner in our clients’ growth journey".</p>
-        </div>
-    </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <div id="site-footer"></div>
 
     <!-- Updates, Blog and Downloads content comes from the files in the "data" folder -->
     <script src="assets/layout.js"></script>
+    <script src="assets/duedates.js"></script>
     <script src="data/updates.js"></script>
+    <script src="data/news.js"></script>
     <script src="data/blog.js"></script>
     <script src="data/downloads.js"></script>
     <script>
         (function () {
-            var ups = UPDATES.slice().sort(DJ.byDateDesc);
-            var posts = POSTS.slice().sort(DJ.byDateDesc);
+            var ups = DJ.allUpdates();
+            var posts = DJ.allPosts();
 
             function li(href, title, when, blank) {
                 return '<li><a href="' + DJ.esc(href) + '"' + (blank ? ' target="_blank" rel="noopener"' : '') + '>' + DJ.esc(title) + '</a>' +
@@ -494,13 +309,16 @@
             // Scrolling bar: latest 5 updates
             if (ups.length) {
                 document.getElementById('ticker-items').innerHTML = ups.slice(0, 5).map(function (u) {
-                    return '<a href="' + DJ.esc(u.link || 'updates.html') + '">' + (DJ.isNew(u.date) ? '&#9733; ' : '&bull; ') + DJ.esc(u.title) + '</a>';
+                    return '<a href="' + DJ.esc(u.link || 'updates.html') + '"' + (/^https?:/.test(u.link || '') ? ' target="_blank" rel="noopener"' : '') + '>' + (DJ.isNew(u.date) ? '&#9733; ' : '&bull; ') + DJ.esc(u.title) + '</a>';
                 }).join('');
                 document.getElementById('ticker').style.display = 'flex';
             }
 
             document.getElementById('home-updates').innerHTML = ups.slice(0, 4).map(function (u) {
-                return li(u.link || 'updates.html', u.title, DJ.fmt(u.date) + ' &middot; ' + DJ.esc(u.category));
+                return li(u.link || 'updates.html', u.title, DJ.fmt(u.date) + ' &middot; ' + DJ.esc(u.category), /^https?:/.test(u.link || ''));
+            }).join('');
+            document.getElementById('home-dues').innerHTML = DUE.upcoming(DUE_DATES, 0, 60).slice(0, 5).map(function (r) {
+                return '<li><b style="color:var(--navy);font-weight:500;">' + DJ.esc(r.item) + '</b><span class="when">' + DJ.fmt(r.date) + ' &middot; ' + DJ.esc(r.law) + ' &middot; ' + DJ.esc(r.period) + '</span></li>';
             }).join('');
             document.getElementById('home-blog').innerHTML = posts.slice(0, 4).map(function (p) {
                 return li('post.html?p=' + encodeURIComponent(p.slug), p.title, DJ.fmt(p.date) + ' &middot; ' + DJ.esc(p.author));
@@ -510,23 +328,5 @@
             }).join('');
         })();
     </script>
-
-<a href="https://wa.me/919687167883" class="whatsapp-float" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="50" height="50" alt="WhatsApp">
-</a>
-
-<style>
-.whatsapp-float {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 1000;
-    transition: transform 0.3s;
-}
-.whatsapp-float:hover {
-    transform: scale(1.1);
-}
-</style>
-	
-	</body>
+</body>
 </html>

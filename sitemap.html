@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap | DHANANI & JAIN, Chartered Accountants</title>
+    <meta name="description" content="All pages of the DHANANI & JAIN, Chartered Accountants website.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/site.css" rel="stylesheet">
+</head>
+<body data-page="sitemap">
+    <div id="site-header"></div>
+
+    <section class="page-banner">
+        <div class="container">
+            <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Sitemap</div>
+            <h1>Sitemap</h1>
+            <p>Every page of our website.</p>
+        </div>
+    </section>
+
+    <section class="container py-section">
+        <div class="row g-4">
+            <div class="col-md-6 col-xl-3"><div class="link-group"><h3>Home</h3><ul>
+                <li><a href="index.html#about">About Our Firm <span class="go">&rarr;</span></a></li>
+                <li><a href="services.html">Professional Services <span class="go">&rarr;</span></a></li>
+                <li><a href="index.html#industries">Industries We Serve <span class="go">&rarr;</span></a></li>
+                <li><a href="index.html#team">Our Leadership <span class="go">&rarr;</span></a></li>
+                <li><a href="index.html#latest">Knowledge Centre <span class="go">&rarr;</span></a></li>
+                <li><a href="index.html#contact">Contact Us <span class="go">&rarr;</span></a></li>
+            </ul></div></div>
+            <div class="col-md-6 col-xl-3"><div class="link-group"><h3>Knowledge</h3><ul>
+                <li><a href="updates.html">Updates &amp; Due Dates <span class="go">&rarr;</span></a></li>
+                <li><a href="blog.html">Blog <span class="go">&rarr;</span></a></li>
+                <li><a href="downloads.html">Downloads <span class="go">&rarr;</span></a></li>
+                <li><a href="useful-links.html">Useful Links <span class="go">&rarr;</span></a></li>
+            </ul></div></div>
+            <div class="col-md-6 col-xl-3"><div class="link-group"><h3>Forms &amp; Checklists</h3><ul id="sm-forms"></ul></div></div>
+            <div class="col-md-6 col-xl-3"><div class="link-group"><h3>Articles</h3><ul id="sm-posts"></ul></div></div>
+            <div class="col-md-6 col-xl-3"><div class="link-group"><h3>Services</h3><ul>
+                <li><a href="appointment.html">Book an Appointment <span class="go">&rarr;</span></a></li>
+                <li><a href="index.html#contact">Send an Enquiry <span class="go">&rarr;</span></a></li>
+                <li><a href="careers.html">Careers &amp; Articleship <span class="go">&rarr;</span></a></li>
+                <li><a href="disclaimer.html">Disclaimer &amp; Privacy <span class="go">&rarr;</span></a></li>
+            </ul></div></div>
+        </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="assets/layout.js"></script>
+    <script src="data/blog.js"></script>
+    <script src="data/news.js"></script>
+    <script src="data/downloads.js"></script>
+    <script>
+        (function () {
+            function li(href, text) { return '<li><a href="' + DJ.esc(href) + '">' + DJ.esc(text) + ' <span class="go">&rarr;</span></a></li>'; }
+            document.getElementById('sm-forms').innerHTML = DOWNLOADS.map(function (d) { return li(d.file, d.title); }).join('');
+            document.getElementById('sm-posts').innerHTML = DJ.allPosts().map(function (p) { return li('post.html?p=' + encodeURIComponent(p.slug), p.title); }).join('');
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

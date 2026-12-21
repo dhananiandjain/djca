@@ -1,54 +1,106 @@
 /*
- * Common header, footer and WhatsApp button for the inner pages
- * (updates.html, downloads.html, blog.html, post.html).
- * NOTE: If you change the menu here, also change it in index.html.
+ * Common top bar, header, footer and WhatsApp button for every page.
+ * The menu is set here only once: change it here and every page changes.
  */
+
 (function () {
     var page = document.body.getAttribute('data-page') || '';
+    var home = page === 'home' ? '' : 'index.html';
 
     var menu = [
-        { href: 'index.html#home', label: 'Home' },
-        { href: 'index.html#about', label: 'About Us' },
-        { href: 'index.html#services', label: 'Services' },
-        { href: 'index.html#industries', label: 'Industries' },
-        { href: 'index.html#team', label: 'Our Team' },
+        { href: home + '#home', label: 'Home' },
+        { href: home + '#about', label: 'About Us' },
+        { href: 'services.html', label: 'Services', key: 'services' },
+        { href: home + '#industries', label: 'Industries' },
+        { href: home + '#team', label: 'Our Team' },
         { href: 'updates.html', label: 'Updates', key: 'updates' },
         { href: 'downloads.html', label: 'Downloads', key: 'downloads' },
         { href: 'blog.html', label: 'Blog', key: 'blog' },
-        { href: 'index.html#contact', label: 'Contact' }
+        { href: home + '#contact', label: 'Contact' }
     ];
+
+    var ico = {
+        phone: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+        mail: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>'
+    };
 
     var links = menu.map(function (m) {
         var active = m.key && m.key === page ? ' active' : '';
-        return '<li class="nav-item"><a class="nav-link' + active + '" href="' + m.href + '">' + m.label + '</a></li>';
+        return '<li><a class="nav-link' + active + '" href="' + m.href + '">' + m.label + '</a></li>';
     }).join('');
 
     var header =
-        '<header class="header-section">' +
-        '<div class="container d-flex justify-content-between align-items-center">' +
-        '<a class="navbar-brand d-flex align-items-center" href="index.html" style="text-decoration:none;">' +
-        '<img src="logo.png" alt="CA India Logo" style="height:65px;width:auto;margin-right:15px;">' +
-        '<div class="d-flex flex-column justify-content-center">' +
-        '<span style="display:block;line-height:1;font-weight:800;font-size:1.8rem;color:var(--primary-navy);letter-spacing:0.5px;">DHANANI &amp; JAIN</span>' +
-        '<span class="icai-reg-tag" style="font-size:0.85rem;margin-top:5px;">Chartered Accountants | ICAI REG NO: 0152658W, RBI UCN REG NO: 1021281</span>' +
-        '</div></a>' +
-        '<nav class="navbar navbar-expand-xl">' +
-        '<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>' +
-        '<div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav">' + links + '</ul></div>' +
+        '<div class="topbar"><div class="container">' +
+        '<div class="tb-left">ICAI Reg. No. 0152658W &nbsp;&middot;&nbsp; RBI UCN Reg. No. 1021281 &nbsp;&middot;&nbsp; Surat &amp; Mumbai</div>' +
+        '<div class="tb-right">' +
+        '<a href="careers.html">Careers</a>' +
+        '<a href="tel:+919687167883">' + ico.phone + '+91 9687167883</a>' +
+        '<a class="tb-mail" href="mailto:info@djca.in">' + ico.mail + 'info@djca.in</a>' +
+        '</div></div></div>' +
+        '<header class="header-section" id="site-top"><div class="container">' +
+        '<a class="brand" href="' + (home || '#home') + '">' +
+        '<img src="logo.png" alt="CA India Logo">' +
+        '<span class="brand-text"><span class="brand-name">DHANANI &amp; JAIN</span>' +
+        '<span class="brand-kicker">Chartered Accountants</span>' +
+        '<span class="brand-reg">ICAI REG NO: 0152658W, RBI UCN REG NO: 1021281</span></span></a>' +
+        '<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>' +
+        '<nav class="main-nav"><ul>' + links + '</ul>' +
+        '<a class="btn-gold btn-sm-pill nav-cta" href="appointment.html">Book Appointment <span class="arrow">&rarr;</span></a>' +
         '</nav></div></header>';
 
     var footer =
-        '<footer class="footer-section"><div class="container text-center">' +
-        '<p class="mb-2 fw-bold" style="letter-spacing:0.5px;color:rgba(255,255,255,0.9);">&copy; ' + new Date().getFullYear() + ' DHANANI &amp; JAIN. All Rights Reserved.</p>' +
-        '<p class="mb-1 small">"With a commitment to quality, compliance, and strategic insight, we strive to be a trusted partner in our clients\u2019 growth journey".</p>' +
-        '</div></footer>' +
-        '<a href="https://wa.me/919687167883" class="whatsapp-float" target="_blank" rel="noopener">' +
-        '<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="50" height="50" alt="WhatsApp"></a>';
+        '<footer class="site-footer"><div class="container"><div class="row g-5">' +
+        '<div class="col-lg-4"><div class="f-brand"><img src="logo.png" alt="CA India Logo"><span>DHANANI &amp; JAIN</span></div>' +
+        '<p class="mb-1">Chartered Accountants | ICAI REG NO: 0152658W, RBI UCN REG NO: 1021281</p>' +
+        '<p class="f-quote">"With a commitment to quality, compliance, and strategic insight, we strive to be a trusted partner in our clients\u2019 growth journey".</p></div>' +
+        '<div class="col-6 col-lg-2"><h6>Firm</h6><ul>' +
+        '<li><a href="' + home + '#about">About Us</a></li><li><a href="services.html">Services</a></li>' +
+        '<li><a href="' + home + '#industries">Industries</a></li><li><a href="' + home + '#team">Our Team</a></li>' +
+        '<li><a href="careers.html">Careers &amp; Articleship</a></li></ul></div>' +
+        '<div class="col-6 col-lg-2"><h6>Resources</h6><ul>' +
+        '<li><a href="updates.html">Updates &amp; Due Dates</a></li><li><a href="downloads.html">Downloads</a></li>' +
+        '<li><a href="blog.html">Blog</a></li><li><a href="appointment.html">Book Appointment</a></li>' +
+        '<li><a href="useful-links.html">Useful Links</a></li><li><a href="sitemap.html">Sitemap</a></li></ul></div>' +
+        '<div class="col-lg-4"><h6>Contact</h6><ul>' +
+        '<li><b style="color:#fff;font-weight:600;">Head Office (Surat):</b><br>4054, Trade House, Opp. Man Darwaja, Ring Road, Surat- 395002, Gujarat, India.</li>' +
+        '<li><b style="color:#fff;font-weight:600;">Branch Office (Mumbai):</b><br>901 A Wing, Minerva Heights, Nahur Gaon, Mulund West, Mumbai \u2013 400080, Maharashtra, India.</li>' +
+        '<li><a href="tel:+919687167883">+91 9687167883</a> / <a href="tel:+919712744487">+91 9712744487</a></li>' +
+        '<li><a href="mailto:info@djca.in">info@djca.in</a></li></ul></div>' +
+        '</div><div class="f-bottom"><span>&copy; 2026 DHANANI &amp; JAIN. All Rights Reserved.</span>' +
+        '<span class="f-links"><a href="useful-links.html">Useful Links</a><a href="sitemap.html">Sitemap</a><a href="disclaimer.html">Disclaimer &amp; Privacy</a><a href="#site-top">Back to top &uarr;</a></span></div></div></footer>' +
+        '<a href="https://wa.me/919687167883" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">' +
+        '<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>';
 
     var h = document.getElementById('site-header');
     var f = document.getElementById('site-footer');
     if (h) h.outerHTML = header;
     if (f) f.outerHTML = footer;
+
+    // Mobile menu
+    var hdr = document.querySelector('.header-section');
+    var btn = document.querySelector('.nav-toggle');
+    if (hdr && btn) {
+        btn.addEventListener('click', function () {
+            var open = hdr.classList.toggle('nav-open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        hdr.querySelectorAll('.main-nav a').forEach(function (a) {
+            a.addEventListener('click', function () { hdr.classList.remove('nav-open'); btn.setAttribute('aria-expanded', 'false'); });
+        });
+        var onScroll = function () { hdr.classList.toggle('scrolled', window.scrollY > 10); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
+
+    // Fade-in on scroll
+    document.addEventListener('DOMContentLoaded', function () {
+        var els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, { threshold: 0.12 });
+        els.forEach(function (e) { io.observe(e); });
+    });
 })();
 
 /* Small helpers used by the pages */
@@ -60,9 +112,88 @@ var DJ = {
     isNew: function (s) { return (DJ.today() - DJ.parse(s)) / 86400000 <= 15; },
     esc: function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; },
     byDateDesc: function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; },
-    filters: function (el, items, onPick) {
+    /* Firm updates (data/updates.js) + automatic official news (data/news.js), newest first */
+    allUpdates: function () {
+        var firm = (typeof UPDATES !== 'undefined' ? UPDATES : []).map(function (u) { return Object.assign({ source: 'DHANANI & JAIN' }, u); });
+        var news = typeof NEWS !== 'undefined' ? NEWS : [];
+        return firm.concat(news).sort(DJ.byDateDesc);
+    },
+    /* Blog = articles written by the firm (data/blog.js) + an automatic weekly digest built from
+       the official news (data/news.js). A new digest post appears by itself every week. */
+    weeklyDigests: function (maxWeeks) {
+        if (typeof NEWS === 'undefined' || !NEWS.length) return [];
+        var weeks = {};
+        NEWS.forEach(function (n) {
+            var d = DJ.parse(n.date);
+            var mon = new Date(d); mon.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+            var k = mon.getFullYear() + '-' + ('0' + (mon.getMonth() + 1)).slice(-2) + '-' + ('0' + mon.getDate()).slice(-2);
+            (weeks[k] = weeks[k] || []).push(n);
+        });
+        var order = ['GST', 'Income Tax', 'TDS', 'ROC / MCA', 'RBI', 'FEMA', 'SEBI'];
+        return Object.keys(weeks).sort().reverse().slice(0, maxWeeks || 8).map(function (k) {
+            var items = weeks[k];
+            var start = DJ.parse(k), end = new Date(start); end.setDate(start.getDate() + 6);
+            var range = start.getDate() + ' ' + DJ.months[start.getMonth()] + ' \u2013 ' + DJ.fmt(DJ.iso(end));
+            var latest = items.map(function (i) { return i.date; }).sort().pop();
+            var cats = order.filter(function (c) { return items.some(function (i) { return i.category === c; }); });
+            var body = '<p>A summary of the official updates published during the week of ' + DJ.esc(range) +
+                '. Each item links to the original notification or announcement.</p>' +
+                cats.map(function (c) {
+                    return '<h2>' + DJ.esc(c) + '</h2><ul>' + items.filter(function (i) { return i.category === c; }).map(function (i) {
+                        return '<li><a href="' + DJ.esc(i.link) + '" target="_blank" rel="noopener">' + DJ.esc(i.title) + '</a> <small>(' + DJ.fmt(i.date) + ', ' + DJ.esc(i.source) + ')</small></li>';
+                    }).join('') + '</ul>';
+                }).join('');
+            return {
+                slug: 'weekly-update-' + k,
+                title: 'Weekly Regulatory Update: ' + range,
+                date: latest,
+                author: 'DHANANI & JAIN (auto-compiled)',
+                category: 'Weekly Update',
+                summary: items.length + ' official update' + (items.length > 1 ? 's' : '') + ' on ' + cats.join(', ') + '.',
+                body: body,
+                auto: true
+            };
+        });
+    },
+    allPosts: function () {
+        var own = typeof POSTS !== 'undefined' ? POSTS : [];
+        return own.concat(DJ.weeklyDigests(8)).sort(DJ.byDateDesc);
+    },
+    /* Send a form to Formspree without leaving the page */
+    ajaxForm: function (formId, boxId, btnId, okText) {
+        var form = document.getElementById(formId), box = document.getElementById(boxId), btn = document.getElementById(btnId);
+        var label = btn.innerHTML;
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            box.className = 'form-msg';
+            if (!form.checkValidity()) { form.reportValidity(); return; }
+            btn.disabled = true; btn.textContent = 'Sending...';
+            fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+                .then(function (r) {
+                    if (!r.ok) throw new Error();
+                    box.className = 'form-msg ok'; box.textContent = okText; form.reset();
+                })
+                .catch(function () {
+                    box.className = 'form-msg err';
+                    box.textContent = 'Sorry, this could not be sent. Please call us on +91 9687167883 or email info@djca.in.';
+                })
+                .then(function () { btn.disabled = false; btn.innerHTML = label; });
+        });
+    },
+    iso: function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); },
+    newsStamp: function () {
+        if (typeof NEWS_UPDATED === 'undefined') return '';
+        var d = new Date(NEWS_UPDATED);
+        return isNaN(d) ? '' : d.getDate() + ' ' + DJ.months[d.getMonth()] + ' ' + d.getFullYear() + ', ' +
+            d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    },
+    filters: function (el, items, onPick, order) {
         var cats = ['All'];
         items.forEach(function (i) { if (cats.indexOf(i.category) < 0) cats.push(i.category); });
+        if (order) cats.sort(function (a, b) {
+            var x = order.indexOf(a), y = order.indexOf(b);
+            return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
+        });
         el.innerHTML = cats.map(function (c, n) {
             return '<button type="button" class="filter-btn' + (n === 0 ? ' active' : '') + '" data-cat="' + DJ.esc(c) + '">' + DJ.esc(c) + '</button>';
         }).join('');

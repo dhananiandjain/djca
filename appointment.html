@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment | DHANANI & JAIN, Chartered Accountants</title>
+    <meta name="description" content="Book a meeting with DHANANI & JAIN, Chartered Accountants, at our Surat or Mumbai office, or on a video or phone call.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/site.css" rel="stylesheet">
+</head>
+<body data-page="appointment">
+    <div id="site-header"></div>
+
+    <section class="page-banner">
+        <div class="container">
+            <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Appointment</div>
+            <h1>Book an Appointment</h1>
+            <p>Choose a day and a time that suits you. Our team will call or email you to confirm the meeting.</p>
+        </div>
+    </section>
+
+    <section class="container py-section">
+        <div class="appt-steps">
+            <div class="appt-step"><b>1</b><span>Fill in your details, the service you need and your preferred day and time.</span></div>
+            <div class="appt-step"><b>2</b><span>Our team confirms the meeting slot with you by phone or email.</span></div>
+            <div class="appt-step"><b>3</b><span>If a consultation fee applies, pay it by UPI using the QR code and share the transaction ID.</span></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="contact-card">
+                    <h2 class="h4 mb-1">Your Details</h2>
+                    <p class="small text-muted mb-4">Fields marked * are required.</p>
+                    <form id="appt-form" class="light-form" action="https://formspree.io/f/mdapjdno" method="POST" novalidate>
+                        <input type="hidden" name="_subject" value="New appointment request - djca.in">
+                        <input type="hidden" name="form" value="Appointment">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="a-name">Full Name *</label>
+                                <input id="a-name" name="name" class="form-control" autocomplete="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="a-phone">Mobile No. *</label>
+                                <input id="a-phone" name="phone" type="tel" class="form-control" autocomplete="tel" inputmode="tel" pattern="[0-9+\-\s]{10,15}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="a-email">Email ID *</label>
+                                <input id="a-email" name="email" type="email" class="form-control" autocomplete="email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="a-service">Service *</label>
+                                <select id="a-service" name="service" class="form-select" required>
+                                    <option value="">Select a service</option>
+                                    <option>Audit &amp; Assurance</option>
+                                    <option>Income Tax</option>
+                                    <option>GST</option>
+                                    <option>TDS / TCS</option>
+                                    <option>ROC / Company Law Compliance</option>
+                                    <option>Transaction Advisory</option>
+                                    <option>Intellectual Property Rights (IPR)</option>
+                                    <option>Accounting &amp; Bookkeeping</option>
+                                    <option>Foreign Branch Office Registration</option>
+                                    <option>FEMA / RBI</option>
+                                    <option>SEBI Compliance</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="a-mode">Meeting Mode *</label>
+                                <select id="a-mode" name="mode" class="form-select" required>
+                                    <option>Surat Office (Head Office)</option>
+                                    <option>Mumbai Office (Branch Office)</option>
+                                    <option>Video Call</option>
+                                    <option>Phone Call</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="a-date">Preferred Date *</label>
+                                <input id="a-date" name="date" type="date" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label>Preferred Time *</label>
+                                <div class="slot-grid" role="radiogroup" aria-label="Preferred time">
+                                    <input type="radio" name="time" id="t1" value="Morning" required><label for="t1">Morning</label>
+                                    <input type="radio" name="time" id="t2" value="Afternoon"><label for="t2">Afternoon</label>
+                                    <input type="radio" name="time" id="t3" value="Evening"><label for="t3">Evening</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="a-msg">Briefly, what would you like to discuss?</label>
+                                <textarea id="a-msg" name="message" rows="4" class="form-control" placeholder="Enter your query here."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="a-utr">UPI Transaction ID (only if you have already paid)</label>
+                                <input id="a-utr" name="upi_transaction_id" class="form-control" placeholder="12-digit UPI reference number">
+                            </div>
+                            <div class="col-12">
+                                <p class="small text-muted mb-2">Note: In accordance with ICAI norms, this form is for information and query purposes only.</p>
+                                <button type="submit" class="btn-gold w-100" id="a-submit">Request Appointment <span class="arrow">&rarr;</span></button>
+                                <div class="form-msg" id="a-msg-box" role="status"></div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="pay-card">
+                    <h4 class="mb-2">Pay by UPI</h4>
+                    <p class="mb-2">Scan with any UPI app: Google Pay, PhonePe, Paytm, BHIM or your bank app.</p>
+                    <div class="qr-box"><div id="upi-qr" aria-label="UPI QR code for dhananijain@icici"></div></div>
+                    <div><span class="upi-id"><span id="upi-text">dhananijain@icici</span><button type="button" id="copy-upi">Copy</button></span></div>
+                    <a class="btn-gold w-100 mt-3 d-md-none" id="upi-app" href="#">Pay with UPI app</a>
+                    <p class="mt-3 mb-0">Payee: DHANANI &amp; JAIN. Please pay only the amount confirmed by our team, and keep the UPI transaction ID for your reference.</p>
+                </div>
+                <div class="contact-card mt-4" style="height:auto;">
+                    <h3 class="h6 mb-2">Prefer to call?</h3>
+                    <p class="small mb-1"><a href="tel:+919687167883">+91 9687167883</a> / <a href="tel:+919712744487">+91 9712744487</a></p>
+                    <p class="small mb-0"><a href="mailto:info@djca.in">info@djca.in</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="assets/layout.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        (function () {
+            var UPI_ID = 'dhananijain@icici';
+            var upiUrl = 'upi://pay?pa=' + UPI_ID + '&pn=' + encodeURIComponent('DHANANI & JAIN') + '&cu=INR&tn=' + encodeURIComponent('Consultation - djca.in');
+
+            // QR code (amount is left for the payer to enter)
+            var qr = document.getElementById('upi-qr');
+            if (window.QRCode) {
+                new QRCode(qr, { text: upiUrl, width: 200, height: 200, colorDark: '#0e1b36', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+            } else {
+                qr.innerHTML = '<p style="color:#0e1b36;width:200px;margin:0;padding:70px 10px;">UPI ID:<br><b>' + UPI_ID + '</b></p>';
+            }
+            document.getElementById('upi-app').href = upiUrl;
+
+            document.getElementById('copy-upi').addEventListener('click', function () {
+                var b = this;
+                (navigator.clipboard ? navigator.clipboard.writeText(UPI_ID) : Promise.reject()).then(function () {
+                    b.textContent = 'Copied';
+                }, function () { b.textContent = 'Select & copy'; });
+                setTimeout(function () { b.textContent = 'Copy'; }, 2000);
+            });
+
+            // Date: from tomorrow onwards
+            var dateEl = document.getElementById('a-date');
+            var t = new Date(); t.setDate(t.getDate() + 1);
+            dateEl.min = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+
+            // Submit without leaving the page
+            var form = document.getElementById('appt-form');
+            var box = document.getElementById('a-msg-box');
+            var btn = document.getElementById('a-submit');
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                box.className = 'form-msg';
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+                btn.disabled = true; btn.textContent = 'Sending...';
+                fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+                    .then(function (r) {
+                        if (!r.ok) throw new Error();
+                        box.className = 'form-msg ok';
+                        box.textContent = 'Thank you. Your request has been received. Our team will contact you to confirm the appointment.';
+                        form.reset();
+                    })
+                    .catch(function () {
+                        box.className = 'form-msg err';
+                        box.textContent = 'Sorry, the request could not be sent. Please call us on +91 9687167883 or email info@djca.in.';
+                    })
+                    .then(function () { btn.disabled = false; btn.innerHTML = 'Request Appointment <span class="arrow">&rarr;</span>'; });
+            });
+        })();
+    </script>
+</body>
+</html>

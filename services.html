@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Services | DHANANI & JAIN, Chartered Accountants</title>
+    <meta name="description" content="Audit & Assurance, Tax Advisory & Compliance (Direct Tax, GST, ROC, Transfer Pricing, International Taxation), Transaction Advisory, CFO services, IPR, Accounting and Foreign Branch Office Registration in Surat and Mumbai.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/site.css" rel="stylesheet">
+</head>
+<body data-page="services">
+    <div id="site-header"></div>
+
+    <section class="page-banner">
+        <div class="container">
+            <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Services</div>
+            <h1>Professional Services</h1>
+            <p>Our multidisciplinary team of Chartered Accountants, Company Secretaries, Advocates and Cost &amp; Work Management Accountants supports clients across these areas.</p>
+        </div>
+    </section>
+
+    <section class="container py-section">
+        <div class="row g-5">
+            <div class="col-lg-3 d-none d-lg-block">
+                <nav class="svc-nav" id="svc-nav" aria-label="Services"></nav>
+            </div>
+            <div class="col-lg-9" id="svc-list"></div>
+        </div>
+        <div class="svc-cta">
+            <div>
+                <h2 class="h4 mb-1">Need help with any of these?</h2>
+                <p class="mb-0">Tell us what you need and our team will get back to you.</p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <a class="btn-gold" href="appointment.html">Book an Appointment <span class="arrow">&rarr;</span></a>
+                <a class="btn-outline-light-pill" href="index.html#contact">Send an Enquiry</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="assets/layout.js"></script>
+    <script>
+        (function () {
+            var services = [
+                { id: 'audit', num: 'I', title: 'Audit & Assurance', intro: 'Independent audits and reviews that give owners, lenders and regulators reliable financial information.', items: [
+                    ['Statutory Audit', 'Audit of financial statements of companies, LLPs and other entities as required by law.'],
+                    ['Tax Audit (u/s 44AB)', 'Audit of books of account and the tax audit report under the Income-tax law.'],
+                    ['Internal Audit', 'Review of processes, internal controls and compliance for management.'],
+                    ['Concurrent Audit', 'Ongoing, real-time audit of transactions, commonly for banks.'],
+                    ['Stock Audit', 'Verification of inventory and receivables, commonly for banks and lenders.'],
+                    ['SEBI Compliance Audit', 'Audits and certifications required under SEBI regulations.'],
+                    ['Management Audit', 'Review of management functions and decision-making systems.'],
+                    ['Revenue Audit', 'Review of revenue recognition and revenue leakages.']
+                ]},
+                { id: 'tax', num: 'II', title: 'Tax Advisory & Compliance', intro: 'Planning, compliance and representation across direct and indirect taxes and corporate laws.', items: [
+                    ['Direct Tax', 'Income tax returns, advance tax, TDS / TCS, assessments, appeals and representation.'],
+                    ['GST', 'Implementation and monitoring, registration, returns, reconciliations, refunds, assessments and litigation support.'],
+                    ['ROC Compliance', 'Annual filings, event-based filings and secretarial compliance with the Registrar of Companies.'],
+                    ['Transfer Pricing', 'Transfer pricing documentation and compliance for related-party transactions.'],
+                    ['International Taxation', 'Cross-border taxation, withholding tax and tax treaty matters.'],
+                    ['SEBI Compliance', 'Compliance with SEBI regulations for listed and regulated entities.']
+                ]},
+                { id: 'transaction', num: 'III', title: 'Transaction Advisory', intro: 'Support for buying, selling, merging and valuing businesses.', items: [
+                    ['Due Diligence (Buy / Sell-side)', 'Financial, tax and legal due diligence before a transaction.'],
+                    ['Mergers & Acquisitions', 'Structuring and support for mergers, acquisitions and restructuring.'],
+                    ['Business Valuation', 'Valuation of businesses and shares.']
+                ]},
+                { id: 'advisory', num: 'IV', title: 'Other Advisory', intro: 'Ongoing financial leadership and regulatory support.', items: [
+                    ['CFO Services', 'Part-time or outsourced finance leadership for growing businesses.'],
+                    ['Corporate Law Regulatory Support', 'Advice on Companies Act and other corporate law requirements.'],
+                    ['Arbitration & Mediation', 'Support in resolving commercial disputes.'],
+                    ['DGFT Services', 'IEC and other foreign trade related services.']
+                ]},
+                { id: 'ipr', num: 'V', title: 'Intellectual Property Rights (IPR)', intro: 'Protection of your brand and creations.', items: [
+                    ['Trademark Registration', 'Search, filing and follow-up of trademark applications.'],
+                    ['Copyright Registration', 'Registration of literary, artistic, software and other works.'],
+                    ['Patent Registration', 'Assistance with patent filings.']
+                ]},
+                { id: 'accounting', num: 'VI', title: 'Accounting & Bookkeeping', intro: 'Tailor-made record-keeping for all business sizes.', items: [
+                    ['Bookkeeping', 'Day-to-day accounting and record-keeping.'],
+                    ['Payroll', 'Salary processing and related statutory compliance.'],
+                    ['Financial Statement Preparation', 'Preparation of balance sheet, profit and loss account and notes.'],
+                    ['KPO Services', 'Knowledge process outsourcing for finance and accounting functions.']
+                ]},
+                { id: 'fbo', num: 'VII', title: 'Foreign Branch Office Registration', intro: 'End-to-end setup solutions for foreign organizations in India.', items: [
+                    ['RBI Approvals', 'Applications for setting up a branch, liaison or project office in India.'],
+                    ['ROC Approvals', 'Registration of the foreign company with the Registrar of Companies.'],
+                    ['Ongoing Compliance', 'Annual filings and reporting after the office is set up.']
+                ]}
+            ];
+
+            document.getElementById('svc-nav').innerHTML = services.map(function (s) {
+                return '<a href="#' + s.id + '"><span>' + s.num + '</span>' + DJ.esc(s.title) + '</a>';
+            }).join('');
+            document.getElementById('svc-list').innerHTML = services.map(function (s) {
+                return '<article class="svc-block" id="' + s.id + '">' +
+                    '<div class="svc-head"><div class="num">' + s.num + '</div><div><h2>' + DJ.esc(s.title) + '</h2><p>' + DJ.esc(s.intro) + '</p></div></div>' +
+                    '<div class="svc-items">' + s.items.map(function (i) {
+                        return '<div class="svc-item"><h3>' + DJ.esc(i[0]) + '</h3><p>' + DJ.esc(i[1]) + '</p></div>';
+                    }).join('') + '</div></article>';
+            }).join('');
+            if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -32,13 +32,16 @@ GitHub par file kholiye, pencil (✏️ Edit) button dabaiye, badlav kijiye, aur
 - Homepage ki scrolling bar mein latest 5 updates apne aap aa jayenge.
 - 15 din tak "NEW" tag apne aap lagega.
 
-**Due date jodna:** `DUE_DATES` list mein ek line jodiye:
+**Due dates ab apne aap bante hain** (GST, TDS / TCS, Income Tax, ROC, FEMA, PF / ESIC).
+`DUE_DATES` list mein sirf tab line jodiye jab Government koi date extend kare, ya koi one-time date ho.
+Wahi law, item aur period likhiye jo website par dikhta hai, aur nayi date:
 
 ```js
-    { date: "2027-02-11", law: "GST", item: "GSTR-1 (Monthly)", period: "January 2027" },
+    { date: "2027-01-31", law: "GST", item: "GSTR-9 / GSTR-9C (Annual Return)", period: "FY 2025-26" },
 ```
 
-Purani tareekh wali lines apne aap grey ho jaati hain. Unhe kabhi bhi hata sakte hain.
+**Official news apne aap aati hai** (GST, Income Tax, TDS, ROC / MCA, RBI, FEMA, SEBI): har 6 ghante.
+Blog mein har hafte "Weekly Regulatory Update" bhi apne aap banta hai. Poori jaankari: `README-UPDATES.md`.
 
 ## 2. Naya Download daalna
 

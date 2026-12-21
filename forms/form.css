@@ -1,15 +1,15 @@
 /* Printable A4 forms and checklists */
-:root { --navy: #002366; --gold: #C5B358; }
+:root { --navy: #0e1b36; --gold: #c79a3b; }
 * { box-sizing: border-box; }
-body { font-family: 'Open Sans', Arial, sans-serif; color: #222; background: #eef1f5; margin: 0; padding: 20px; font-size: 13px; }
+body { font-family: 'Inter', Arial, sans-serif; color: #222; background: #eef1f5; margin: 0; padding: 20px; font-size: 13px; }
 .sheet { background: #fff; max-width: 210mm; margin: 0 auto; padding: 14mm 14mm 12mm; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
 .form-head { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid var(--gold); padding-bottom: 10px; margin-bottom: 14px; }
 .form-head img { height: 52px; }
-.form-head .firm { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: 20px; color: var(--navy); line-height: 1; }
+.form-head .firm { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 20px; color: var(--navy); line-height: 1; }
 .form-head .sub { font-size: 11px; color: #555; margin-top: 4px; }
 .form-head .addr { margin-left: auto; text-align: right; font-size: 10.5px; color: #555; line-height: 1.45; }
-h1 { font-family: 'Montserrat', Arial, sans-serif; color: var(--navy); font-size: 17px; text-align: center; margin: 6px 0 14px; text-transform: uppercase; letter-spacing: 0.5px; }
-h2 { font-family: 'Montserrat', Arial, sans-serif; background: var(--navy); color: #fff; font-size: 12px; padding: 5px 8px; margin: 16px 0 0; text-transform: uppercase; letter-spacing: 0.4px; }
+h1 { font-family: 'Inter', Arial, sans-serif; color: var(--navy); font-size: 17px; text-align: center; margin: 6px 0 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+h2 { font-family: 'Inter', Arial, sans-serif; background: var(--navy); color: #fff; font-size: 12px; padding: 5px 8px; margin: 16px 0 0; text-transform: uppercase; letter-spacing: 0.4px; }
 table { width: 100%; border-collapse: collapse; }
 td, th { border: 1px solid #bbb; padding: 6px 8px; vertical-align: top; text-align: left; }
 th { background: #f3f5f9; font-weight: 600; }
@@ -22,8 +22,8 @@ td textarea { resize: vertical; min-height: 36px; }
 .sign { display: flex; justify-content: space-between; margin-top: 40px; font-size: 12px; }
 .sign div { border-top: 1px solid #333; padding-top: 4px; width: 45%; text-align: center; }
 .toolbar { max-width: 210mm; margin: 0 auto 12px; display: flex; gap: 8px; justify-content: flex-end; }
-.toolbar a, .toolbar button { background: var(--gold); color: #fff; border: none; padding: 9px 18px; border-radius: 4px; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 13px; }
-.toolbar a { background: var(--navy); }
+.toolbar a, .toolbar button { background: var(--gold); color: var(--navy); border: none; padding: 9px 18px; border-radius: 999px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 13px; }
+.toolbar a { background: var(--navy); color: #fff; }
 @media print {
     body { background: #fff; padding: 0; }
     .sheet { box-shadow: none; padding: 0; max-width: none; }

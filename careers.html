@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers & Articleship | DHANANI & JAIN, Chartered Accountants</title>
+    <meta name="description" content="Send your details for articleship and job opportunities at DHANANI & JAIN, Chartered Accountants, Surat and Mumbai.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/site.css" rel="stylesheet">
+</head>
+<body data-page="careers">
+    <div id="site-header"></div>
+
+    <section class="page-banner">
+        <div class="container">
+            <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Careers</div>
+            <h1>Careers &amp; Articleship</h1>
+            <p>Interested in working with us at Surat or Mumbai? Share your details and we will contact you when a suitable opening is available.</p>
+        </div>
+    </section>
+
+    <section class="container py-section">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="contact-card">
+                    <h2 class="h4 mb-3">Areas of work</h2>
+                    <p class="small text-muted">Articled assistants and team members work across the firm's practice areas:</p>
+                    <ul class="career-list">
+                        <li>Audit &amp; Assurance: statutory, tax, internal, concurrent and stock audits</li>
+                        <li>Direct Tax and TDS</li>
+                        <li>GST compliance, advisory and litigation support</li>
+                        <li>ROC and corporate law compliance</li>
+                        <li>SEBI, SME IPO and capital market assignments</li>
+                        <li>Accounting, payroll and financial statements</li>
+                        <li>Transaction advisory and due diligence</li>
+                    </ul>
+                    <h3 class="h6 mt-4 mb-2">Offices</h3>
+                    <p class="small mb-1">Head Office: Surat, Gujarat</p>
+                    <p class="small mb-0">Branch Office: Mumbai, Maharashtra</p>
+                    <p class="small text-muted mt-3 mb-0">You may also email your CV to <a href="mailto:info@djca.in?subject=Career%20application">info@djca.in</a> with the subject "Career application".</p>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="contact-card">
+                    <h2 class="h4 mb-1">Share your details</h2>
+                    <p class="small text-muted mb-4">Fields marked * are required.</p>
+                    <form id="career-form" class="light-form" action="https://formspree.io/f/mdapjdno" method="POST" novalidate>
+                        <input type="hidden" name="_subject" value="Career / Articleship application - djca.in">
+                        <input type="hidden" name="form" value="Careers">
+                        <div class="row g-3">
+                            <div class="col-md-6"><label for="c-name">Full Name *</label><input id="c-name" name="name" class="form-control" autocomplete="name" required></div>
+                            <div class="col-md-6"><label for="c-phone">Mobile No. *</label><input id="c-phone" name="phone" type="tel" class="form-control" autocomplete="tel" required></div>
+                            <div class="col-md-6"><label for="c-email">Email ID *</label><input id="c-email" name="email" type="email" class="form-control" autocomplete="email" required></div>
+                            <div class="col-md-6"><label for="c-role">Applying for *</label>
+                                <select id="c-role" name="role" class="form-select" required>
+                                    <option value="">Select</option>
+                                    <option>Articleship (CA student)</option>
+                                    <option>Semi-qualified / CA Inter</option>
+                                    <option>Qualified Chartered Accountant</option>
+                                    <option>Accounts / Tax Executive</option>
+                                    <option>Other</option>
+                                </select></div>
+                            <div class="col-md-6"><label for="c-office">Preferred Office *</label>
+                                <select id="c-office" name="office" class="form-select" required>
+                                    <option>Surat</option><option>Mumbai</option><option>Either</option>
+                                </select></div>
+                            <div class="col-md-6"><label for="c-qual">Qualification / CA level</label><input id="c-qual" name="qualification" class="form-control" placeholder="e.g. CA Intermediate, both groups"></div>
+                            <div class="col-12"><label for="c-cv">Link to your CV (Google Drive, OneDrive etc.)</label><input id="c-cv" name="cv_link" type="url" class="form-control" placeholder="https://"></div>
+                            <div class="col-12"><label for="c-msg">About you</label><textarea id="c-msg" name="message" rows="4" class="form-control" placeholder="Experience, areas of interest, when you can join"></textarea></div>
+                            <div class="col-12">
+                                <button type="submit" class="btn-gold w-100" id="c-submit">Submit <span class="arrow">&rarr;</span></button>
+                                <div class="form-msg" id="c-box" role="status"></div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="assets/layout.js"></script>
+    <script>
+        DJ.ajaxForm('career-form', 'c-box', 'c-submit', 'Thank you. We have received your details and will contact you if a suitable opening is available.');
+    </script>
+</body>
+</html>
