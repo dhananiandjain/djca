@@ -7,6 +7,7 @@
 | Official news: GST, Income Tax, TDS, ROC / MCA, RBI, FEMA, SEBI | GitHub Action every 6 hours reads the official websites | `data/news.js` (auto, do not edit) |
 | Due date calendar: GST, TDS / TCS, Income Tax, ROC, FEMA, PF / ESIC | Worked out in the browser every day from the statutory dates | `assets/duedates.js` |
 | Blog: "Weekly Regulatory Update" post every week | Built automatically from the official news of that week (last 8 weeks shown) | `assets/layout.js` (`weeklyDigests`) |
+| "Total visits" counter in the footer | Free Abacus counter (key `djca-in/site-visits`), each browser counted once a day; check the number at https://abacus.jasoncameron.dev/get/djca-in/site-visits | `assets/layout.js` |
 | "NEW" tag, ticker on home page, Knowledge Centre boxes | Pick the latest items by themselves | - |
 
 Sources used by the news robot (`scripts/fetch-updates.mjs`):
