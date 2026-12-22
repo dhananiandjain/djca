@@ -410,3 +410,12 @@ footer.site-footer { background: var(--navy-3); color: rgba(255,255,255,.6); pad
 .svc-more:hover { text-decoration: underline; }
 .career-list { padding-left: 18px; margin: 0; }
 .career-list li { font-size: 15px; color: #3c4048; margin-bottom: 8px; }
+
+/* ---------- Visit counter (footer) ---------- */
+.site-footer .visit-count { display: inline-flex; align-items: center; gap: 7px; color: rgba(255,255,255,.6); }
+.site-footer .visit-count[hidden] { display: none; }
+.site-footer .visit-count svg { width: 15px; height: 15px; color: var(--gold); }
+.site-footer .visit-count b { color: #fff; font-weight: 600; }
+
+/* stop Bootstrap g-5 row gutters from adding a sideways scrollbar */
+html, body { overflow-x: clip; }

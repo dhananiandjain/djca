@@ -67,6 +67,7 @@
         '<li><a href="tel:+919687167883">+91 9687167883</a> / <a href="tel:+919712744487">+91 9712744487</a></li>' +
         '<li><a href="mailto:info@djca.in">info@djca.in</a></li></ul></div>' +
         '</div><div class="f-bottom"><span>&copy; 2026 DHANANI &amp; JAIN. All Rights Reserved.</span>' +
+        '<span class="visit-count" id="visit-count" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Total visits: <b id="visit-num"></b></span>' +
         '<span class="f-links"><a href="useful-links.html">Useful Links</a><a href="sitemap.html">Sitemap</a><a href="disclaimer.html">Disclaimer &amp; Privacy</a><a href="#site-top">Back to top &uarr;</a></span></div></div></footer>' +
         '<a href="https://wa.me/919687167883" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">' +
         '<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>';
@@ -75,6 +76,28 @@
     var f = document.getElementById('site-footer');
     if (h) h.outerHTML = header;
     if (f) f.outerHTML = footer;
+
+    // Visitor counter (free Abacus counter, no account). Each browser is counted once a day.
+    // Visits from a local preview (localhost) only read the number and do not add to it.
+    (function () {
+        var box = document.getElementById('visit-count');
+        if (!box || !window.fetch) return;
+        var url = 'https://abacus.jasoncameron.dev/';
+        var key = 'djca-in/site-visits';
+        var today = new Date().toDateString(), seen = null;
+        try { seen = localStorage.getItem('djca-visit-day'); } catch (e) {}
+        var local = /^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === 'file:';
+        var add = !local && seen !== today;
+        fetch(url + (add ? 'hit/' : 'get/') + key)
+            .then(function (r) { return r.ok ? r.json() : r.status === 404 ? { value: 0 } : null; })
+            .then(function (d) {
+                if (!d || typeof d.value !== 'number') return;
+                if (add) { try { localStorage.setItem('djca-visit-day', today); } catch (e) {} }
+                document.getElementById('visit-num').textContent = d.value.toLocaleString('en-IN');
+                box.hidden = false;
+            })
+            .catch(function () {});
+    })();
 
     // Mobile menu
     var hdr = document.querySelector('.header-section');
