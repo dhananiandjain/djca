@@ -77,6 +77,76 @@
     if (h) h.outerHTML = header;
     if (f) f.outerHTML = footer;
 
+    // WhatsApp button: a short menu, each choice opening a chat with a message already written for that page.
+    // Without JavaScript the button is still a plain link to the chat.
+    (function () {
+        var OFFICE = '919687167883';      // enquiries
+        var DOCS = '912613637519';        // automated document service, for registered clients only
+        var SERVICES = ['GST', 'Income Tax / ITR', 'TDS / TCS', 'Audit', 'Company / LLP (ROC)', 'Accounting', 'Trademark / IPR', 'Other'];
+        var btn = document.querySelector('.whatsapp-float');
+        if (!btn) return;
+        var panel = document.createElement('div');
+        panel.className = 'wa-panel'; panel.id = 'wa-panel'; panel.hidden = true;
+        panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Chat on WhatsApp');
+        btn.parentNode.insertBefore(panel, btn);
+        btn.setAttribute('role', 'button'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'wa-panel');
+
+        function chat(msg) {
+            return 'https://wa.me/' + OFFICE + '?text=' + encodeURIComponent('Hello DHANANI & JAIN,\n' + msg + '\n\nName: \nCity: ');
+        }
+        function row(title, note, href) {
+            var out = /^https:/.test(href);
+            return '<a class="wa-opt" href="' + DJ.esc(href) + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '><b>' + DJ.esc(title) + '</b><small>' + DJ.esc(note) + '</small></a>';
+        }
+        // The choice that fits what the visitor is reading
+        function here() {
+            var post = document.getElementById('post-title');
+            if (post && post.textContent !== 'Article not found') return row('Ask about this article', post.textContent, chat('I read this article on your website and have a question: "' + post.textContent + '"'));
+            if (page === 'services') {
+                var now = null;
+                document.querySelectorAll('.svc-block').forEach(function (b) { if (!now || b.getBoundingClientRect().top < window.innerHeight * 0.5) now = b; });
+                var name = now && now.querySelector('h2').textContent;
+                if (name) return row('Ask about ' + name, 'The service you are reading about', chat('I would like to know more about your service: ' + name + '.'));
+            }
+            if (page === 'careers') return row('Careers / articleship', 'Ask about working with us', chat('I would like to ask about careers / articleship.'));
+            if (page === 'downloads') return row('Help with a form or checklist', 'Ask about the documents you need', chat('I need help with a form or checklist on your website.'));
+            return '';
+        }
+        function menu() {
+            panel.innerHTML = '<div class="wa-head"><b>Chat on WhatsApp</b><button type="button" class="wa-x" aria-label="Close">&times;</button></div>' +
+                '<div class="wa-body">' + here() +
+                '<button type="button" class="wa-opt" data-go="services"><b>New enquiry</b><small>Choose a service and message our team</small></button>' +
+                row('Book an appointment', 'Surat, Mumbai, video or phone call', 'appointment.html') +
+                row('Get my documents', 'Registered clients: message from your registered mobile number', 'https://wa.me/' + DOCS) +
+                row('Question on a due date', 'GST, Income Tax, TDS, ROC and more', chat('I have a question about a due date.')) +
+                '</div><p class="wa-note">Please do not send passwords or OTPs on WhatsApp.</p>';
+        }
+        function services() {
+            panel.innerHTML = '<div class="wa-head"><button type="button" class="wa-x" data-go="menu" aria-label="Back">&larr;</button><b>What is it about?</b><button type="button" class="wa-x" aria-label="Close">&times;</button></div>' +
+                '<div class="wa-body wa-chips">' + SERVICES.map(function (s) {
+                    return '<a href="' + DJ.esc(chat(s === 'Other' ? 'I have an enquiry.' : 'I have an enquiry about ' + s + '.')) + '" target="_blank" rel="noopener">' + DJ.esc(s) + '</a>';
+                }).join('') + '</div><p class="wa-note">Your message opens ready to send. Add your name and city.</p>';
+        }
+        function show(open, focusBtn) {
+            if (open) menu();
+            panel.hidden = !open;
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (open) panel.querySelector('.wa-opt').focus({ preventScroll: true });
+            else if (focusBtn) btn.focus({ preventScroll: true });
+        }
+        btn.addEventListener('click', function (e) { e.preventDefault(); show(panel.hidden, true); });
+        btn.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); show(panel.hidden, true); } });
+        panel.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var b = e.target.closest('button');
+            if (b && b.getAttribute('data-go') === 'services') { services(); panel.querySelector('.wa-chips a').focus({ preventScroll: true }); }
+            else if (b && b.getAttribute('data-go') === 'menu') show(true);
+            else if (b || e.target.closest('a')) show(false, !!b);
+        });
+        document.addEventListener('click', function (e) { if (!panel.hidden && !btn.contains(e.target)) show(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) show(false, true); });
+    })();
+
     // Visitor counter (free Abacus counter, no account). Each browser is counted once a day.
     // Visits from a local preview (localhost) only read the number and do not add to it.
     (function () {

@@ -36,3 +36,6 @@ If a government site is down, the older news stays on the website; nothing break
 ## Appointment form and payment
 - Appointment requests come to the same Formspree form as the Contact form (email to you). Subject: "New appointment request".
 - UPI ID for the QR code is in `appointment.html` (`UPI_ID`). No amount is shown on the website (ICAI: fees cannot be displayed).
+
+## WhatsApp button
+The green button opens a short menu. To change the numbers, the list of services or the ready-made messages, open `assets/layout.js` and look for "WhatsApp button" (`OFFICE`, `DOCS`, `SERVICES`).

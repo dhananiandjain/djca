@@ -419,3 +419,21 @@ footer.site-footer { background: var(--navy-3); color: rgba(255,255,255,.6); pad
 
 /* stop Bootstrap g-5 row gutters from adding a sideways scrollbar */
 html, body { overflow-x: clip; }
+
+/* ---------- WhatsApp menu ---------- */
+.wa-panel { position: fixed; right: 22px; bottom: 90px; z-index: 1001; width: min(330px, calc(100vw - 32px)); max-height: calc(100vh - 120px); overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 20px 50px rgba(14,27,54,.25); }
+.wa-panel[hidden] { display: none; }
+.wa-head { display: flex; align-items: center; gap: 10px; background: var(--navy); color: #fff; padding: 10px 8px 10px 16px; font-size: 16px; }
+.wa-head b { flex: 1; font-weight: 600; }
+.wa-x { background: none; border: 0; color: #fff; font-size: 22px; line-height: 1; width: 40px; height: 40px; border-radius: 50%; }
+.wa-x[data-go] { margin-left: -10px; }
+.wa-x:hover { background: rgba(255,255,255,.12); }
+.wa-body { padding: 6px; }
+.wa-opt { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 12px; padding: 10px 12px; color: var(--navy); text-decoration: none; }
+.wa-opt:hover, .wa-opt:focus-visible { background: var(--gold-pale); color: var(--navy); }
+.wa-opt b { display: block; font-size: 15px; font-weight: 600; }
+.wa-opt small { display: block; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.wa-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; }
+.wa-chips a { border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 500; color: var(--navy); text-decoration: none; }
+.wa-chips a:hover, .wa-chips a:focus-visible { background: var(--navy); color: #fff; }
+.wa-note { margin: 0; padding: 10px 18px 14px; font-size: 12.5px; color: var(--muted); }
