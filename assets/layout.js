@@ -180,7 +180,7 @@ var DJ = {
                 slug: 'weekly-update-' + k,
                 title: 'Weekly Regulatory Update: ' + range,
                 date: latest,
-                author: 'DHANANI & JAIN (auto-compiled)',
+                author: 'DHANANI & JAIN',
                 category: 'Weekly Update',
                 summary: items.length + ' official update' + (items.length > 1 ? 's' : '') + ' on ' + cats.join(', ') + '.',
                 body: body,

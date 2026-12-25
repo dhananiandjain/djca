@@ -40,7 +40,7 @@
                             <tbody id="due-body"></tbody>
                         </table>
                     </div>
-                    <p class="small text-muted">Due dates are as per the law currently in force and may change if the Government extends them. Extensions are checked automatically every few hours. Please confirm with us before acting.</p>
+                    <p class="small text-muted">Due dates are as per the law currently in force and may change if the Government extends them. Please confirm with us before acting.</p>
                 </div>
             </div>
         </div>
@@ -62,7 +62,7 @@
             var cat = 'All', shownCount = 15;
 
             var stamp = DJ.newsStamp();
-            if (stamp) document.getElementById('news-stamp').textContent = 'Auto-updated: ' + stamp;
+            if (stamp) document.getElementById('news-stamp').textContent = 'Last updated: ' + stamp;
 
             function render() {
                 var shown = items.filter(function (u) { return cat === 'All' || u.category === cat; });
