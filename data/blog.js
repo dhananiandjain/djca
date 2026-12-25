@@ -11,6 +11,81 @@
  */
 var POSTS = [
     {
+        slug: "fast-ds-2026-foreign-assets-disclosure",
+        title: "FAST-DS 2026: Who Should Disclose Foreign Assets by 31 December 2026",
+        date: "2026-12-25",
+        author: "CA. Karan Jain",
+        category: "Income Tax",
+        summary: "Missed reporting a foreign bank account, shares or ESOPs in your return? Who can use FAST-DS 2026, what it costs, when you may not need it, and the dates.",
+        body: `
+<p>If you are resident and ordinarily resident in India and hold a bank account, shares, ESOPs / RSUs, mutual funds or property outside India, your income tax return must report them in the foreign assets schedule (Schedule FA). Many people miss this, often without knowing the rule. The Foreign Assets of Small Taxpayers Disclosure Scheme, 2026 (FAST-DS 2026) is a one-time chance to correct it.</p>
+<p><strong>The last date to file the declaration (Form 1) is 31 December 2026.</strong></p>
+
+<h2>Two categories, two very different costs</h2>
+<table>
+<tr><th></th><th>Category 1: tax was not paid</th><th>Category 2: only reporting was missed</th></tr>
+<tr><td><strong>Covers</strong></td><td>Foreign income not offered to tax in India, or a foreign asset whose source is not explained</td><td>A foreign asset bought from income already taxed in India, or from foreign income earned while you were a non-resident, but not reported in the return</td></tr>
+<tr><td><strong>Limit</strong></td><td>Assets and income together up to &#8377;1 crore</td><td>Assets together up to &#8377;5 crore</td></tr>
+<tr><td><strong>You pay</strong></td><td>30% tax plus an equal amount, so 60% in all</td><td>One flat fee of &#8377;1 lakh, not &#8377;1 lakh for each asset</td></tr>
+</table>
+<p>If the total is above the limit, the scheme is not available for that category. Assets are valued as on 31 March 2026.</p>
+
+<h2>Example</h2>
+<p>Mr. A bought foreign shares from salary already taxed in India but never reported them. They are worth &#8377;40 lakh on 31 March 2026. He also received foreign dividends of &#8377;4 lakh and did not offer them to tax.</p>
+<ul>
+<li>Shares (Category 2): flat fee of &#8377;1,00,000</li>
+<li>Dividends (Category 1): 60% of &#8377;4 lakh = &#8377;2,40,000</li>
+<li>Total: &#8377;3,40,000. Both can go in the same Form 1.</li>
+</ul>
+
+<h2>When you may not need the scheme</h2>
+<ul>
+<li><strong>Small bank accounts:</strong> if the total balance in all your foreign bank accounts never went above &#8377;20 lakh during the year, and the money came from disclosed sources, the November 2026 FAQs say no declaration is needed. This does not cover unexplained deposits.</li>
+<li><strong>Recently returned NRIs:</strong> if your account was funded from income earned abroad while you were a non-resident, and the only miss is in your return for FY 2025-26, you can revise that return by 31 March 2027 instead. Report the asset in Schedule FA and offer the interest to tax.</li>
+<li><strong>Already reported:</strong> assets and income correctly shown in your returns need not be declared again.</li>
+</ul>
+
+<h2>Who cannot use it</h2>
+<ul>
+<li>Where the asset or income is linked to proceeds of crime under pending money-laundering proceedings</li>
+<li>For any year in which the Black Money Act assessment is already completed</li>
+</ul>
+
+<h2>What you get, and what you risk</h2>
+<p>After a valid declaration and full payment, there is no further tax, penalty or prosecution under the Black Money Act for what you declared, and it is not added to your income again. Anything you leave out is not protected.</p>
+<p>Outside the scheme, not reporting a foreign asset can lead to a penalty of &#8377;10 lakh. Undisclosed foreign income or assets can attract 30% tax and a penalty of three times that tax.</p>
+
+<h2>Dates to remember</h2>
+<table>
+<tr><th>Step</th><th>Time limit</th><th>If you file on 31 December 2026</th></tr>
+<tr><td>Form 1: your declaration</td><td>31 December 2026</td><td>31 December 2026</td></tr>
+<tr><td>Form 2: department's order with the amount</td><td>1 month from the end of the month of Form 1</td><td>By 31 January 2027</td></tr>
+<tr><td>Payment</td><td>2 months from the end of the month of Form 2</td><td>By 31 March 2027</td></tr>
+<tr><td>Late payment, with 1% interest a month</td><td>2 more months</td><td>By 31 May 2027, after which the benefit is lost</td></tr>
+</table>
+<p>The last column assumes that Form 2 is issued in January 2027. After paying, report the payment in Form 3. The department then issues a certificate in Form 4.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using the closing balance of a bank account.</strong> The scheme generally adds up all deposits since the account was opened, leaving out money withdrawn and put back.</li>
+<li><strong>Leaving out an asset.</strong> You can file Form 1 again only until Form 2 is issued.</li>
+<li><strong>Choosing Category 2 for mixed money.</strong> An asset bought partly from untaxed income cannot use the &#8377;1 lakh route.</li>
+<li><strong>Expecting a refund.</strong> The amount paid is not refundable, and foreign tax credit cannot be claimed against it.</li>
+</ul>
+
+<h2>Keep these ready</h2>
+<ul>
+<li>Foreign bank statements from the date of opening</li>
+<li>Demat, ESOP / RSU and mutual fund statements, with purchase dates and cost</li>
+<li>Value of each asset as on 31 March 2026, and a valuation report for property, jewellery or unlisted shares where valuation is done</li>
+<li>Your past income tax returns, passport and travel dates to work out residential status</li>
+<li>Proof of the source of money, such as salary slips and tax returns</li>
+</ul>
+
+<p><em>Based on Chapter IV of the Finance Act, 2026, CBDT Notification No. 114/2026 dated 14 August 2026, and the Income Tax Department's FAQs, including the supplementary FAQs of 20 November 2026. Position as on 25 December 2026.</em></p>
+`
+    },
+    {
         slug: "gst-registration-documents",
         title: "New GST Registration: Documents You Should Keep Ready",
         date: "2026-12-21",
