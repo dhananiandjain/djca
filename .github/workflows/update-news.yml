@@ -7,6 +7,9 @@ on:
   schedule:
     - cron: "15 */3 * * *"   # every 3 hours (UTC)
   workflow_dispatch:
+  push:                       # also when the robot itself is changed
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/update-news.yml"]
 
 permissions:
   contents: write
