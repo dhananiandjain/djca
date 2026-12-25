@@ -1,11 +1,11 @@
 # Fetches the latest GST, Income Tax, TDS, RBI, FEMA, SEBI and ROC/MCA updates
-# every 6 hours and saves them to data/news.js. The website then shows them automatically.
+# every 3 hours, saves them to data/news.js, and saves due date extensions to data/extensions.js. The website then shows them automatically.
 # To run it by hand: GitHub > Actions > "Update official news" > Run workflow.
 name: Update official news
 
 on:
   schedule:
-    - cron: "15 */6 * * *"   # every 6 hours (UTC)
+    - cron: "15 */3 * * *"   # every 3 hours (UTC)
   workflow_dispatch:
 
 permissions:
@@ -26,23 +26,25 @@ jobs:
         with:
           node-version: 20
 
+      - name: Test the extension detector
+        run: node scripts/test-extensions.mjs
+
       - name: Fetch updates
         run: node scripts/fetch-updates.mjs
 
       - name: Save if anything changed
         run: |
-          if git diff --quiet -- data/news.js; then
-            echo "No new updates."
-            exit 0
-          fi
-          # Only the "Last run" line changed: nothing new to publish.
+          # Only the "Last run" line of news.js changed: nothing new to publish there.
           if [ "$(git diff -U0 -- data/news.js | grep -E '^[+-][^+-]' | grep -vc 'Last run\|{\"gst\"\|NEWS_UPDATED')" = "0" ]; then
-            echo "Only the timestamp changed."
             git checkout -- data/news.js
+          fi
+          git add data/news.js data/extensions.js
+          if git diff --cached --quiet; then
+            echo "No new updates."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/news.js
-          git commit -m "Auto-update official news"
+          git commit -m "Auto-update official news and due dates"
+          git pull --rebase origin main
           git push

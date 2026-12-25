@@ -3,9 +3,10 @@
  * Recurring due dates (GST, TDS / TCS, Income Tax, ROC / MCA, FEMA, PF / ESIC) are worked out
  * here from the normal statutory dates, so the calendar moves forward by itself every day.
  *
- * When the Government extends a date, add it to DUE_DATES in data/updates.js with the SAME
- * law, item and period as shown on the website: your entry then replaces the automatic one.
- * You can also add any one-off due date there.
+ * Extensions are found automatically every 3 hours (data/extensions.js) and applied here.
+ * To set a date yourself, add it to DUE_DATES in data/updates.js with the SAME law, item and
+ * period as shown on the website: it replaces the automatic one. With lock: true, it also
+ * overrules any extension found automatically. You can add one-off due dates there too.
  */
 var DUE = (function () {
     var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -33,9 +34,11 @@ var DUE = (function () {
 
                 // ---- Monthly ----
                 add(m === 3 ? ds(ny, 4, 30) : ds(ny, nm, 7), 'TDS / TCS', 'Deposit of TDS / TCS', per);
-                add(ds(ny, nm, 10), 'GST', 'GSTR-7 (TDS) / GSTR-8 (TCS)', per);
+                add(ds(ny, nm, 10), 'GST', 'GSTR-7 (TDS under GST)', per);
+                add(ds(ny, nm, 10), 'GST', 'GSTR-8 (TCS by e-commerce operators)', per);
                 add(ds(ny, nm, 11), 'GST', 'GSTR-1 (Monthly)', per);
-                add(ds(ny, nm, 15), 'PF / ESIC', 'PF & ESIC contribution', per);
+                add(ds(ny, nm, 15), 'PF / ESIC', 'PF contribution (ECR)', per);
+                add(ds(ny, nm, 15), 'PF / ESIC', 'ESIC contribution', per);
                 add(ds(ny, nm, 20), 'GST', 'GSTR-3B (Monthly)', per);
                 if (!qEnd) {
                     add(ds(ny, nm, 13), 'GST', 'IFF (QRMP, optional)', per);
@@ -98,6 +101,14 @@ var DUE = (function () {
             var k = key(r);
             list = list.filter(function (x) { return key(x) !== k; });
             if (r.date >= iso(from) && r.date <= iso(to)) list.push(r);
+        });
+        // Extensions found automatically, unless your own entry is locked or already as late
+        (typeof AUTO_EXT !== 'undefined' ? AUTO_EXT : []).forEach(function (e) {
+            var k = key(e);
+            var mine = (manual || []).filter(function (r) { return key(r) === k; })[0];
+            if (mine && (mine.lock || mine.date >= e.date)) return;
+            list = list.filter(function (x) { return key(x) !== k; });
+            if (e.date >= iso(from) && e.date <= iso(to)) list.push({ date: e.date, law: e.law, item: e.item, period: e.period, was: e.from, link: e.link, official: e.official });
         });
         return list.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.law < b.law ? -1 : 1; });
     }

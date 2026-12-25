@@ -40,7 +40,7 @@
                             <tbody id="due-body"></tbody>
                         </table>
                     </div>
-                    <p class="small text-muted">Due dates are as per the law currently in force and may change if the Government extends them. Please confirm with us before acting.</p>
+                    <p class="small text-muted">Due dates are as per the law currently in force and may change if the Government extends them. Extensions are checked automatically every few hours. Please confirm with us before acting.</p>
                 </div>
             </div>
         </div>
@@ -53,6 +53,7 @@
     <script src="assets/duedates.js"></script>
     <script src="data/updates.js"></script>
     <script src="data/news.js"></script>
+    <script src="data/extensions.js"></script>
     <script>
         (function () {
             var items = DJ.allUpdates();
@@ -76,7 +77,7 @@
                         (u.source ? ' <span class="src">' + DJ.esc(u.source) + '</span>' : '') + '</div>' +
                         '<h3 class="upd-title">' + title + '</h3>' +
                         (u.text && u.text !== u.title ? '<p class="small mb-0">' + DJ.esc(u.text) + '</p>' : '') +
-                        (ext ? '<a class="src-link" href="' + DJ.esc(u.link) + '" target="_blank" rel="noopener">Official source &#8599;</a>' : '') +
+                        (ext ? '<a class="src-link" href="' + DJ.esc(u.link) + '" target="_blank" rel="noopener">' + (u.press ? 'News report' : 'Official source') + ' &#8599;</a>' : '') +
                         '</div></div>';
                 }).join('');
                 more.style.display = shown.length > shownCount ? '' : 'none';
@@ -95,7 +96,8 @@
                     var days = Math.round((DJ.parse(r.date) - DJ.today()) / 86400000);
                     var soon = days <= 7 ? ' <span class="tag tag-new">' + (days === 0 ? 'Today' : days + ' day' + (days > 1 ? 's' : '')) + '</span>' : '';
                     return '<tr><td class="text-nowrap fw-semibold">' + DJ.fmt(r.date) + '</td>' +
-                        '<td><span class="tag">' + DJ.esc(r.law) + '</span>' + soon + '<br>' + DJ.esc(r.item) + '</td><td>' + DJ.esc(r.period) + '</td></tr>';
+                        '<td><span class="tag">' + DJ.esc(r.law) + '</span>' + soon + '<br>' + DJ.esc(r.item) +
+                        (r.was ? '<br><a class="src-link" href="' + DJ.esc(r.link) + '" target="_blank" rel="noopener">Extended from ' + DJ.fmt(r.was) + ' &#8599;</a>' : '') + '</td><td>' + DJ.esc(r.period) + '</td></tr>';
                 }).join('') || '<tr><td colspan="3" class="empty-note">No due dates in the next 120 days.</td></tr>';
             }
             DJ.filters(document.getElementById('due-filters'), dues.map(function (r) { return { category: r.law }; }), renderDue, ['All', 'GST', 'TDS / TCS', 'Income Tax', 'ROC / MCA', 'PF / ESIC', 'FEMA']);

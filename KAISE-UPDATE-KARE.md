@@ -33,14 +33,15 @@ GitHub par file kholiye, pencil (✏️ Edit) button dabaiye, badlav kijiye, aur
 - 15 din tak "NEW" tag apne aap lagega.
 
 **Due dates ab apne aap bante hain** (GST, TDS / TCS, Income Tax, ROC, FEMA, PF / ESIC).
-`DUE_DATES` list mein sirf tab line jodiye jab Government koi date extend kare, ya koi one-time date ho.
+Government date extend kare to woh bhi har 3 ghante mein apne aap check hokar badal jaati hai.
+`DUE_DATES` list mein sirf tab line jodiye jab koi extension apne aap na aaye, galat ho (`lock: true` ke saath sahi date), ya koi one-time date ho.
 Wahi law, item aur period likhiye jo website par dikhta hai, aur nayi date:
 
 ```js
     { date: "2027-01-31", law: "GST", item: "GSTR-9 / GSTR-9C (Annual Return)", period: "FY 2025-26" },
 ```
 
-**Official news apne aap aati hai** (GST, Income Tax, TDS, ROC / MCA, RBI, FEMA, SEBI): har 6 ghante.
+**Official news apne aap aati hai** (GST, Income Tax, TDS, ROC / MCA, RBI, FEMA, SEBI): har 3 ghante.
 Blog mein har hafte "Weekly Regulatory Update" bhi apne aap banta hai. Poori jaankari: `README-UPDATES.md`.
 
 ## 2. Naya Download daalna

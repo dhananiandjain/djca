@@ -139,7 +139,17 @@ var DJ = {
     allUpdates: function () {
         var firm = (typeof UPDATES !== 'undefined' ? UPDATES : []).map(function (u) { return Object.assign({ source: 'DHANANI & JAIN' }, u); });
         var news = typeof NEWS !== 'undefined' ? NEWS : [];
-        return firm.concat(news).sort(DJ.byDateDesc);
+        var ext = typeof AUTO_EXT !== 'undefined' ? AUTO_EXT : [];
+        // an update written about the old date (extItem) goes once that date is extended
+        firm = firm.filter(function (u) { return !u.extItem || !ext.some(function (e) { return e.item === u.extItem; }); });
+        var extended = ext.map(function (e) {
+            return {
+                date: e.announced, category: e.law === 'TDS / TCS' ? 'TDS' : e.law, source: e.source, link: e.link, press: !e.official,
+                title: 'Due date extended to ' + DJ.fmt(e.date) + ': ' + e.item + (/^\D+$/.test(e.period) ? '' : ', ' + e.period),
+                text: 'Earlier due date: ' + DJ.fmt(e.from) + '.' + (e.official ? '' : ' As reported in the press; please check the official notification.')
+            };
+        });
+        return extended.concat(firm, news).sort(DJ.byDateDesc);
     },
     /* Blog = articles written by the firm (data/blog.js) + an automatic weekly digest built from
        the official news (data/news.js). A new digest post appears by itself every week. */

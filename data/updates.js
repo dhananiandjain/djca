@@ -14,7 +14,8 @@ var UPDATES = [
         category: "Income Tax",
         title: "FAST-DS 2026: last date for foreign asset disclosure is 31 December 2026",
         text: "The last date under the Foreign Assets of Small Taxpayers Disclosure Scheme, 2026 is 31 December 2026 (Rule 2(4), CBDT Notification No. 114/2026). As on 25 December 2026, we have not found any official notification extending this date.",
-        link: "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-08/Notification%20114.pdf"
+        link: "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-08/Notification%20114.pdf",
+        extItem: "FAST-DS 2026 declaration (foreign assets)"   // hidden by itself once this date is extended
     },
     {
         date: "2026-12-21",
