@@ -258,6 +258,11 @@ var DJ = {
             };
         });
     },
+    /* An article's own page if it has one (data/articles.js), otherwise the general article page */
+    postUrl: function (p) {
+        var own = typeof ARTICLE_PAGES !== 'undefined' && ARTICLE_PAGES.indexOf(p.slug) >= 0;
+        return own ? 'article-' + p.slug + '.html' : 'post.html?p=' + encodeURIComponent(p.slug);
+    },
     allPosts: function () {
         var own = typeof POSTS !== 'undefined' ? POSTS : [];
         return own.concat(DJ.weeklyDigests(8)).sort(DJ.byDateDesc);

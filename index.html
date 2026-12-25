@@ -5,11 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DHANANI & JAIN | Chartered Accountants in Surat & Mumbai</title>
     <meta name="description" content="DHANANI & JAIN (ICAI Reg No: 0152658W) is a premier CA firm in Surat & Mumbai specializing in Statutory Audit, GST Advisory, Income Tax, and International Compliance.">
+    <link rel="canonical" href="https://www.djca.in/">
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="apple-touch-icon" href="assets/icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DHANANI &amp; JAIN, Chartered Accountants">
+    <meta property="og:title" content="DHANANI &amp; JAIN | Chartered Accountants in Surat &amp; Mumbai">
+    <meta property="og:description" content="DHANANI &amp; JAIN (ICAI Reg No: 0152658W) is a premier CA firm in Surat &amp; Mumbai specializing in Statutory Audit, GST Advisory, Income Tax, and International Compliance.">
+    <meta property="og:url" content="https://www.djca.in/">
+    <meta property="og:image" content="https://www.djca.in/assets/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="keywords" content=" Chartered Accountant Surat, CA in Mumbai, GST Consultant Surat, Income Tax Audit, International Taxation India, Dhanani and Jain, Audit and Assurance services, DJCA, Tax Consultant, ROC Filing, MCA, SEBI Compliance">
     <meta name="author" content="DHANANI & JAIN">
     <meta name="geo.region" content="IN-GJ" />
     <meta name="geo.placename" content="Surat" />
-    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/a/a0/ICAI_Logo.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="assets/site.css" rel="stylesheet">
     <script type="application/ld+json">
@@ -296,6 +307,7 @@
     <script src="data/news.js"></script>
     <script src="data/extensions.js"></script>
     <script src="data/blog.js"></script>
+    <script src="data/articles.js"></script>
     <script src="data/downloads.js"></script>
     <script>
         (function () {
@@ -322,7 +334,7 @@
                 return '<li><b style="color:var(--navy);font-weight:500;">' + DJ.esc(r.item) + '</b><span class="when">' + DJ.fmt(r.date) + ' &middot; ' + DJ.esc(r.law) + ' &middot; ' + DJ.esc(r.period) + '</span></li>';
             }).join('');
             document.getElementById('home-blog').innerHTML = posts.slice(0, 4).map(function (p) {
-                return li('post.html?p=' + encodeURIComponent(p.slug), p.title, DJ.fmt(p.date) + ' &middot; ' + DJ.esc(p.author));
+                return li(DJ.postUrl(p), p.title, DJ.fmt(p.date) + ' &middot; ' + DJ.esc(p.author));
             }).join('');
             document.getElementById('home-downloads').innerHTML = DOWNLOADS.slice(0, 4).map(function (d) {
                 return li(d.file, d.title, DJ.esc(d.category), true);

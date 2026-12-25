@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog | DHANANI & JAIN, Chartered Accountants</title>
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="apple-touch-icon" href="assets/icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DHANANI &amp; JAIN, Chartered Accountants">
+    <meta property="og:title" content="Blog | DHANANI &amp; JAIN, Chartered Accountants">
+    <meta property="og:description" content="Articles on GST, Income Tax, Audit and Corporate Law by DHANANI &amp; JAIN, Chartered Accountants, Surat &amp; Mumbai.">
+    <meta property="og:image" content="https://www.djca.in/assets/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="assets/site.css" rel="stylesheet">
 </head>
@@ -30,6 +40,7 @@
 
     <script src="assets/layout.js"></script>
     <script src="data/blog.js"></script>
+    <script src="data/articles.js"></script>
     <script src="data/news.js"></script>
     <script>
         (function () {
@@ -40,6 +51,7 @@
                 document.getElementById('post-body').innerHTML = '<p class="empty-note">This article may have been moved. Please see <a href="blog.html">all articles</a>.</p>';
                 return;
             }
+            if (DJ.postUrl(post).indexOf('post.html') < 0) { location.replace(DJ.postUrl(post)); return; }
             document.title = post.title + ' | DHANANI & JAIN';
             var meta = document.createElement('meta');
             meta.name = 'description';

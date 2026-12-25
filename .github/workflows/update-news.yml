@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:                       # also when the robot itself is changed
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/update-news.yml"]
+    paths: ["scripts/**", ".github/workflows/update-news.yml", "data/blog.js"]
 
 permissions:
   contents: write
@@ -35,13 +35,17 @@ jobs:
       - name: Fetch updates
         run: node scripts/fetch-updates.mjs
 
+      - name: Build article pages
+        run: node scripts/build-articles.mjs
+
       - name: Save if anything changed
         run: |
           # Only the "Last run" line of news.js changed: nothing new to publish there.
           if [ "$(git diff -U0 -- data/news.js | grep -E '^[+-][^+-]' | grep -vc 'Last run\|{\"gst\"\|NEWS_UPDATED')" = "0" ]; then
             git checkout -- data/news.js
           fi
-          git add data/news.js data/extensions.js
+          git add data/news.js data/extensions.js data/articles.js sitemap.xml
+          git add -A -- 'article-*.html' || true
           if git diff --cached --quiet; then
             echo "No new updates."
             exit 0

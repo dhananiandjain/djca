@@ -31,6 +31,7 @@ If a government site is down, the older news stays on the website; nothing break
 - **Automatic extension is wrong**: add the same line with the correct date and `lock: true`. It then overrules the robot.
 - **Firm news** (e.g. new office, new service): add to `UPDATES` in `data/updates.js`.
 - **Blog article**: add to `POSTS` in `data/blog.js`. The newest article shows on the home page by itself.
+- **Sharing an article**: within 1-2 minutes of adding it to `data/blog.js`, GitHub makes a page of its own, `article-<slug>.html`. Share that link on WhatsApp, so the preview shows the article's own title.
 - **New form / checklist**: add to `DOWNLOADS` in `data/downloads.js`.
 
 ## Appointment form and payment
