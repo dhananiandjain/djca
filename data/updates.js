@@ -50,5 +50,8 @@ var UPDATES = [
  * Official news (GST, Income Tax, TDS, RBI, FEMA, SEBI, ROC) bhi apne aap aati hai: data/news.js
  */
 var DUE_DATES = [
-    { date: "2026-12-31", law: "Income Tax", item: "FAST-DS 2026 declaration (foreign assets)", period: "One-time scheme" }
+    { date: "2026-12-31", law: "Income Tax", item: "FAST-DS 2026 declaration (foreign assets)", period: "One-time scheme" },
+    // MCA General Circular 05/2026 dated 24 Oct 2026: no additional fees up to these dates
+    { date: "2026-12-31", law: "ROC / MCA", item: "AOC-4 (Financial Statements)", period: "FY 2025-26" },
+    { date: "2027-01-31", law: "ROC / MCA", item: "MGT-7 / MGT-7A (Annual Return)", period: "FY 2025-26" }
 ];

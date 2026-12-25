@@ -49,7 +49,7 @@ var DUE = (function () {
                     add(ds(ny, nm, 18), 'GST', 'CMP-08 (Composition)', q);
                     add(ds(ny, nm, 22), 'GST', 'GSTR-3B (QRMP - Gujarat, Maharashtra)', q);
                     var tdsRet = { 6: [y, 7, 31], 9: [y, 10, 31], 12: [y + 1, 1, 31], 3: [y, 5, 31] }[m];
-                    var tcsRet = { 6: [y, 7, 15], 9: [y, 10, 15], 12: [y + 1, 1, 15], 3: [y, 5, 15] }[m];
+                    var tcsRet = tdsRet;   // Rule 219(4), Income-tax Rules, 2026: TCS return now has the same dates as TDS
                     add(ds(tdsRet[0], tdsRet[1], tdsRet[2]), 'TDS / TCS', 'Quarterly TDS Return', q);
                     add(ds(tcsRet[0], tcsRet[1], tcsRet[2]), 'TDS / TCS', 'Quarterly TCS Return', q);
                 }
@@ -69,13 +69,13 @@ var DUE = (function () {
             add(ds(y, 12, 31), 'Income Tax', 'Belated Income Tax Return', prev);
             // Revised return: 12 months from the end of the year (Finance Act, 2026), so it is for the FY before
             add(ds(y, 3, 31), 'Income Tax', 'Revised Income Tax Return', 'FY ' + (y - 2) + '-' + String(y - 1).slice(2));
-            add(ds(y, 4, 30), 'GST', 'GSTR-4 (Composition annual return)', prev);
+            add(ds(y, 6, 30), 'GST', 'GSTR-4 (Composition annual return)', prev);   // 30 June from FY 2024-25 (Notification 12/2024-CT)
             add(ds(y, 12, 31), 'GST', 'GSTR-9 / GSTR-9C (Annual Return)', prev);
             add(ds(y, 4, 30), 'ROC / MCA', 'MSME-1 (Half-yearly)', 'Oct ' + (y - 1) + ' - Mar ' + y);
             add(ds(y, 10, 31), 'ROC / MCA', 'MSME-1 (Half-yearly)', 'Apr - Sep ' + y);
             add(ds(y, 5, 30), 'ROC / MCA', 'LLP Form 11 (Annual Return)', prev);
             add(ds(y, 6, 30), 'ROC / MCA', 'DPT-3 (Return of Deposits)', prev);
-            add(ds(y, 9, 30), 'ROC / MCA', 'DIR-3 KYC', prev);
+            add(ds(y, 6, 30), 'ROC / MCA', 'DIR-3 KYC Web (once in 3 years, if due)', prev);   // 3-year cycle from 31 March 2026
             add(ds(y, 9, 30), 'ROC / MCA', 'Annual General Meeting (Companies)', prev);
             add(ds(y, 10, 14), 'ROC / MCA', 'ADT-1 (Auditor Appointment)', prev);
             add(ds(y, 10, 30), 'ROC / MCA', 'AOC-4 (Financial Statements)', prev);
