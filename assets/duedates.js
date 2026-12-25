@@ -62,10 +62,13 @@ var DUE = (function () {
             add(ds(y, 9, 15), 'Income Tax', 'Advance Tax - 2nd Instalment (45%)', cur);
             add(ds(y, 12, 15), 'Income Tax', 'Advance Tax - 3rd Instalment (75%)', cur);
             add(ds(y, 3, 15), 'Income Tax', 'Advance Tax - 4th Instalment (100%)', fy(y, 3));
-            add(ds(y, 7, 31), 'Income Tax', 'Income Tax Return (non-audit cases)', prev);
+            add(ds(y, 7, 31), 'Income Tax', 'Income Tax Return (ITR-1 / ITR-2)', prev);
+            add(ds(y, 8, 31), 'Income Tax', 'Income Tax Return (ITR-3 / ITR-4, non-audit)', prev);
             add(ds(y, 9, 30), 'Income Tax', 'Tax Audit Report', prev);
             add(ds(y, 10, 31), 'Income Tax', 'Income Tax Return (audit cases)', prev);
-            add(ds(y, 12, 31), 'Income Tax', 'Belated / Revised Income Tax Return', prev);
+            add(ds(y, 12, 31), 'Income Tax', 'Belated Income Tax Return', prev);
+            // Revised return: 12 months from the end of the year (Finance Act, 2026), so it is for the FY before
+            add(ds(y, 3, 31), 'Income Tax', 'Revised Income Tax Return', 'FY ' + (y - 2) + '-' + String(y - 1).slice(2));
             add(ds(y, 4, 30), 'GST', 'GSTR-4 (Composition annual return)', prev);
             add(ds(y, 12, 31), 'GST', 'GSTR-9 / GSTR-9C (Annual Return)', prev);
             add(ds(y, 4, 30), 'ROC / MCA', 'MSME-1 (Half-yearly)', 'Oct ' + (y - 1) + ' - Mar ' + y);
