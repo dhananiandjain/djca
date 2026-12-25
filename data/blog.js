@@ -11,6 +11,76 @@
  */
 var POSTS = [
     {
+        slug: "gstr-9-gstr-9c-fy-2025-26",
+        title: "GSTR-9 and GSTR-9C for FY 2025-26: Who Must File by 31 December 2026",
+        date: "2026-12-25",
+        author: "CA. Kaushal Dhanani",
+        category: "GST",
+        summary: "Turnover limits for GSTR-9 and GSTR-9C, the late fee, what changed this year, and a checklist before you file. Also the last date for a pending FY 2022-23 return.",
+        body: `
+<p>The GST annual return for FY 2025-26 (April 2025 to March 2026) is due on <strong>31 December 2026</strong>. The same date applies to GSTR-9 and GSTR-9C. As on 25 December 2026, we have not found any notification extending it.</p>
+
+<h2>Do you need to file?</h2>
+<table>
+<tr><th>Aggregate turnover in FY 2025-26</th><th>GSTR-9 (annual return)</th><th>GSTR-9C (reconciliation statement)</th></tr>
+<tr><td>Up to &#8377;2 crore</td><td>Not required (exempt)</td><td>Not required</td></tr>
+<tr><td>Above &#8377;2 crore, up to &#8377;5 crore</td><td>Required</td><td>Not required</td></tr>
+<tr><td>Above &#8377;5 crore</td><td>Required</td><td>Required</td></tr>
+</table>
+<p>At exactly &#8377;2 crore you are still exempt, and at exactly &#8377;5 crore GSTR-9C is not needed. Gujarat and Maharashtra have issued the same &#8377;2 crore exemption under their state GST laws.</p>
+<p>Two points are often missed:</p>
+<ul>
+<li><strong>Turnover is counted on your PAN, for all of India.</strong> It includes taxable and exempt sales, exports, and goods sent to your own branch in another state. It does not include GST, or purchases on which you pay tax under reverse charge.</li>
+<li><strong>The return is filed for each GSTIN.</strong> If you have one GSTIN in Gujarat and one in Maharashtra with sales of &#8377;1.5 crore each, your turnover is &#8377;3 crore, so both must file.</li>
+</ul>
+<p>Composition taxpayers file GSTR-4 instead. Input Service Distributors, casual and non-resident taxable persons, and those registered only to deduct or collect tax at source do not file GSTR-9.</p>
+
+<h2>FY 2022-23 still pending? 31 December 2026 is the last day</h2>
+<p>An annual return cannot be filed once three years have passed from its due date. The return for FY 2022-23 was due on 31 December 2023, so that window closes on the same day. If it is pending, file it first.</p>
+
+<h2>Late fee after 31 December</h2>
+<table>
+<tr><th>Aggregate turnover</th><th>Late fee per day (CGST + SGST)</th><th>Maximum (share of turnover in the state)</th></tr>
+<tr><td>Up to &#8377;5 crore</td><td>&#8377;50</td><td>0.04%</td></tr>
+<tr><td>Above &#8377;5 crore, up to &#8377;20 crore</td><td>&#8377;100</td><td>0.04%</td></tr>
+<tr><td>Above &#8377;20 crore</td><td>&#8377;200</td><td>0.50%</td></tr>
+</table>
+<p>The lower rates for turnover up to &#8377;20 crore apply in both Gujarat and Maharashtra.</p>
+<p><strong>Example:</strong> a business with turnover of &#8377;12 crore files both forms on 31 January 2027, 31 days late. The late fee is 31 &times; &#8377;100 = &#8377;3,100 for that GSTIN.</p>
+<p>If GSTR-9C applies to you, filing GSTR-9 alone does not stop the late fee. It runs until both forms are filed.</p>
+
+<h2>What to watch this year</h2>
+<ul>
+<li><strong>File all monthly or quarterly returns first.</strong> The annual return opens on the portal only after every GSTR-1 and GSTR-3B for FY 2025-26 is filed.</li>
+<li><strong>Missed input tax credit cannot be claimed now.</strong> The last date for credit on FY 2025-26 invoices was 30 November 2026. GSTR-9 is not a way to claim it.</li>
+<li><strong>Last year's credit goes in its own row.</strong> Credit of FY 2024-25 taken during FY 2025-26 is shown in Table 6A1, so that it does not mix with this year's credit. Credit of FY 2025-26 taken in your April to October 2026 returns, filed by 30 November 2026, goes in Tables 8C and 13.</li>
+<li><strong>GST rates changed on 22 September 2025,</strong> in the middle of the year. Check that sales before and after that date carry the right rate, and that the HSN summary of sales (Table 17) shows both.</li>
+<li><strong>HSN codes:</strong> Table 17 needs 6 digits if turnover is above &#8377;5 crore. Up to &#8377;5 crore, 4 digits for sales to registered buyers (B2B).</li>
+<li><strong>Some tables are optional.</strong> You may leave out Tables 5H to 5K, 15, 16 and 18 (HSN of purchases). Table 7 (credit reversed, reason by reason), Tables 12 and 13, and Table 17 must be filled where they apply.</li>
+</ul>
+
+<h2>Check these before you file</h2>
+<ol>
+<li>Sales in your books match GSTR-1 and GSTR-3B, after credit notes, debit notes and amendments.</li>
+<li>Input tax credit in your books matches GSTR-3B and GSTR-2B, and blocked credit has not been claimed.</li>
+<li>Credit is reversed where suppliers were not paid within 180 days, or where it relates to exempt sales.</li>
+<li>Tax under reverse charge is paid, for example on transport (GTA) or legal services where it applies.</li>
+<li>For GSTR-9C, the audited accounts are ready and turnover is split correctly between GSTINs.</li>
+</ol>
+<p><strong>GSTR-9 cannot be revised after filing.</strong> If you find that tax was paid short, pay it with interest through Form DRC-03. Keep your working papers, because they are usually the first thing asked for in a scrutiny.</p>
+
+<h2>Common questions</h2>
+<h3>Is a CA certificate compulsory for GSTR-9C?</h3>
+<p>No. It is certified by the taxpayer. The figures must still come from the audited accounts.</p>
+<h3>One GSTIN had no sales. Do I still file for it?</h3>
+<p>Yes, if your total turnover on the same PAN is above &#8377;2 crore.</p>
+<h3>My registration was cancelled during the year. Is the return needed?</h3>
+<p>Yes, for the period it was active, unless your turnover is within the &#8377;2 crore limit.</p>
+
+<p><em>Based on sections 2(6), 16(4), 44 and 47(2) of the CGST Act, 2017, rule 80 of the CGST Rules, 2017, Notifications No. 07/2023, 13/2025, 15/2025 and 05/2026-Central Tax, the matching Gujarat and Maharashtra notifications No. 07/2023 and 15/2025-State Tax, and Circular No. 246/03/2025-GST. Position as on 25 December 2026.</em></p>
+`
+    },
+    {
         slug: "fast-ds-2026-foreign-assets-disclosure",
         title: "FAST-DS 2026: Who Should Disclose Foreign Assets by 31 December 2026",
         date: "2026-12-25",

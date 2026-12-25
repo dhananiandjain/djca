@@ -11,6 +11,18 @@
         {
           "type": "query",
           "key": "p",
+          "value": "gstr-9-gstr-9c-fy-2025-26"
+        }
+      ],
+      "destination": "/article-gstr-9-gstr-9c-fy-2025-26.html",
+      "permanent": true
+    },
+    {
+      "source": "/post.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
           "value": "fast-ds-2026-foreign-assets-disclosure"
         }
       ],
