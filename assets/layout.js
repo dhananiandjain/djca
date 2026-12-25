@@ -5,7 +5,7 @@
 
 (function () {
     var page = document.body.getAttribute('data-page') || '';
-    var home = page === 'home' ? '' : 'index.html';
+    var home = page === 'home' ? '' : '/';
 
     var menu = [
         { href: home + '#home', label: 'Home' },

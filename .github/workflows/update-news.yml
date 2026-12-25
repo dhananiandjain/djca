@@ -44,7 +44,7 @@ jobs:
           if [ "$(git diff -U0 -- data/news.js | grep -E '^[+-][^+-]' | grep -vc 'Last run\|{\"gst\"\|NEWS_UPDATED')" = "0" ]; then
             git checkout -- data/news.js
           fi
-          git add data/news.js data/extensions.js data/articles.js sitemap.xml
+          git add data/news.js data/extensions.js data/articles.js sitemap.xml vercel.json
           git add -A -- 'article-*.html' || true
           if git diff --cached --quiet; then
             echo "No new updates."

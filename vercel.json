@@ -1,0 +1,45 @@
+{
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/post.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "fast-ds-2026-foreign-assets-disclosure"
+        }
+      ],
+      "destination": "/article-fast-ds-2026-foreign-assets-disclosure.html",
+      "permanent": true
+    },
+    {
+      "source": "/post.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "gst-registration-documents"
+        }
+      ],
+      "destination": "/article-gst-registration-documents.html",
+      "permanent": true
+    },
+    {
+      "source": "/post.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "itr-documents-checklist"
+        }
+      ],
+      "destination": "/article-itr-documents-checklist.html",
+      "permanent": true
+    }
+  ]
+}
