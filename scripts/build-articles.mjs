@@ -35,8 +35,8 @@ for (const p of posts) {
     <title>${esc(p.title)} | DHANANI &amp; JAIN</title>
     <meta name="description" content="${esc(p.summary)}">
     <link rel="canonical" href="${url}">
-    <link rel="icon" type="image/png" href="assets/icon.png">
-    <link rel="apple-touch-icon" href="assets/icon.png">
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/a/a0/ICAI_Logo.png">
+    <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/a/a0/ICAI_Logo.png">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="DHANANI &amp; JAIN, Chartered Accountants">
     <meta property="og:title" content="${esc(p.title)}">
