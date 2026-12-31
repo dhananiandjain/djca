@@ -82,14 +82,14 @@ var POSTS = [
     },
     {
         slug: "fast-ds-2026-foreign-assets-disclosure",
-        title: "FAST-DS 2026: Who Should Disclose Foreign Assets by 31 December 2026",
+        title: "FAST-DS 2026: Who Should Disclose Foreign Assets by 31 January 2027",
         date: "2026-12-25",
         author: "CA. Karan Jain",
         category: "Income Tax",
         summary: "Missed reporting a foreign bank account, shares or ESOPs in your return? Who can use FAST-DS 2026, what it costs, when you may not need it, and the dates.",
         body: `
 <p>If you are resident and ordinarily resident in India and hold a bank account, shares, ESOPs / RSUs, mutual funds or property outside India, your income tax return must report them in the foreign assets schedule (Schedule FA). Many people miss this, often without knowing the rule. The Foreign Assets of Small Taxpayers Disclosure Scheme, 2026 (FAST-DS 2026) is a one-time chance to correct it.</p>
-<p><strong>The last date to file the declaration (Form 1) is 31 December 2026.</strong></p>
+<p><strong>The last date to file the declaration (Form 1) is now 31 January 2027.</strong> It was 31 December 2026, and has been extended by CBDT Notification No. 169/2026 dated 30 December 2026.</p>
 
 <h2>Two categories, two very different costs</h2>
 <table>
@@ -127,13 +127,13 @@ var POSTS = [
 
 <h2>Dates to remember</h2>
 <table>
-<tr><th>Step</th><th>Time limit</th><th>If you file on 31 December 2026</th></tr>
-<tr><td>Form 1: your declaration</td><td>31 December 2026</td><td>31 December 2026</td></tr>
-<tr><td>Form 2: department's order with the amount</td><td>1 month from the end of the month of Form 1</td><td>By 31 January 2027</td></tr>
-<tr><td>Payment</td><td>2 months from the end of the month of Form 2</td><td>By 31 March 2027</td></tr>
-<tr><td>Late payment, with 1% interest a month</td><td>2 more months</td><td>By 31 May 2027, after which the benefit is lost</td></tr>
+<tr><th>Step</th><th>Time limit</th><th>If you file on 31 January 2027</th></tr>
+<tr><td>Form 1: your declaration</td><td>31 January 2027</td><td>31 January 2027</td></tr>
+<tr><td>Form 2: department's order with the amount</td><td>1 month from the end of the month of Form 1</td><td>By 28 February 2027</td></tr>
+<tr><td>Payment</td><td>2 months from the end of the month of Form 2</td><td>By 30 April 2027</td></tr>
+<tr><td>Late payment, with 1% interest a month</td><td>2 more months</td><td>By 30 June 2027, after which the benefit is lost</td></tr>
 </table>
-<p>The last column assumes that Form 2 is issued in January 2027. After paying, report the payment in Form 3. The department then issues a certificate in Form 4.</p>
+<p>The last column assumes that Form 2 is issued in February 2027. After paying, report the payment in Form 3. The department then issues a certificate in Form 4.</p>
 
 <h2>Common mistakes</h2>
 <ul>
@@ -152,7 +152,7 @@ var POSTS = [
 <li>Proof of the source of money, such as salary slips and tax returns</li>
 </ul>
 
-<p><em>Based on Chapter IV of the Finance Act, 2026, CBDT Notification No. 114/2026 dated 14 August 2026, and the Income Tax Department's FAQs, including the supplementary FAQs of 20 November 2026. Position as on 25 December 2026.</em></p>
+<p><em>Based on Chapter IV of the Finance Act, 2026, CBDT Notifications No. 114/2026 dated 14 August 2026 and No. 169/2026 dated 30 December 2026, and the Income Tax Department's FAQs, including the supplementary FAQs of 20 November 2026. Updated on 31 December 2026.</em></p>
 `
     },
     {
