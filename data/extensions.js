@@ -19,9 +19,9 @@ var AUTO_EXT = [
   "period": "One-time scheme",
   "from": "2026-12-31",
   "date": "2027-01-31",
-  "source": "Moneycontrol.com, The Economic Times, A2Z Taxcorp LLP",
-  "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQNkJwSndfYUFFb1lxMmlOT3ZJa1JfQnZJWXlYa2d1bmdHRzRkek9QbENJcDdISW9LSlRnMDlCSmRHMkN0VGpKS1JlaHoyYjZ5SjUzZFN3cFlub2pIUTROd2hBWWhKcGxxZ0xITDVSbkR3VW1MR29jYVhOeXlkMkZYelVrTzR3OUhpSVhWNGN5bFBoTU05enpRbDRPbXgzS09uNEwwNHJJMmNURzUxNFRuTmNveDlCbFIwMFlNSGM1SEJnRFBWbHdtWEd0YkhTenhNQ0Y1cEdibW9KemVQeUd3cXdFWDdHazRJNkNFWFlUeVZ6M0Va0gH6AUFVX3lxTE4wQXNxb2NqaDhzQTNYN1FDY0dEZk1iMFVUQWlIRFpYRTZGaWtfT1JkV1pDNTYycm5TYS1kSnhTQWQ0cUI0NzIyZXQwcmFqYXFneTUwQVY5dGVtNmhZaTFKUjFacXJhdzEzU3FfcmdoUDdPcHo4VzUxd2ItTk1JUzlITnRVOUhUTGIzbXVQMGVIQy1uYk9NOG1yczNXaE9vcmVFcjVkMGNYaHVsQnppUFFud1U5V1hOaWZXQldpMV9NMWlfWHJTX1A5dTFseWhNa3g4eVBOZktHUE9rRWNsM1pxbFFfY1RqanR3YXhxdWNYbHpyLVhEVDg2YlE?oc=5",
-  "announced": "2026-12-30",
-  "official": false
+  "source": "Income Tax Department",
+  "link": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification%20No.%20169.pdf",
+  "announced": "2026-12-31",
+  "official": true
  }
 ];
